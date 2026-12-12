@@ -40,9 +40,10 @@ export function activate({ host }) {
    items.push({id:"airing-"+row.id,title,url:"https://anilist.co/anime/"+row.media.id,publishedAt:iso,badge:iso.slice(11,16)+" UTC",description:"Episode "+row.episode+(text(row.media.format)?" · "+text(row.media.format).replace(/_/g," "):"")});
   }
   if (malformed && malformed === result.airingSchedules.length) throw Error("AniList returned no usable airing records.");
-  items.sort((a,b)=>a.publishedAt.localeCompare(b.publishedAt));
+  // Generic panel dates are localized by Nova. Keep UTC times in badges, not a misleading local-date field.
+  const ordered = items.sort((a,b)=>a.publishedAt.localeCompare(b.publishedAt)).map(({publishedAt,...item})=>item);
   state = {day,page,hasNext:result.pageInfo.hasNextPage,loaded:true};
-  return {title:"AniList Timetable — "+new Date(day*1000).toISOString().slice(0,10),description:"Public airing schedule · All times UTC · Page "+page+". Air times may change; this is not streaming availability or your personal watchlist.",items,
+  return {title:"AniList Timetable — "+new Date(day*1000).toISOString().slice(0,10),description:"Public airing schedule · All times UTC · Page "+page+". Air times may change; this is not streaming availability or your personal watchlist.",items:ordered,
    actions:[ACTIONS["previous-day"],ACTIONS["next-day"],...(day!==today()?[ACTIONS.today]:[]),...(page>1?[ACTIONS["previous-page"]]:[]),...(state.hasNext?[ACTIONS["next-page"]]:[])],emptyMessage:"No non-adult airings on this page. Try another day or the next page if available."};
  }
  return {

@@ -10,7 +10,7 @@ test("Timetable reads public UTC-day airings without account or library access",
  assert.equal(calls.length,0);const panel=await p.getPanel("schedule"),r=calls[0],v=JSON.parse(r.body);
  assert.equal(r.url,"https://graphql.anilist.co/");assert.equal(r.method,"POST");assert.doesNotMatch(v.query,/mutation|Viewer|MediaList|token/);assert.equal(v.variables.end-v.variables.start,86401);
  assert.equal(panel.items[0].title,"Example title");assert.equal(panel.items[0].badge,"01:00 UTC");assert.equal(panel.items[0].url,"https://anilist.co/anime/123");assert.equal(panel.items[0].description,"Episode 3 · TV SHORT");
- assert.equal(panel.items[0].publishedAt.slice(0,10),panel.title.split(" — ")[1]);assert.equal(Object.keys(r.headers).some(k=>/cookie|authorization/i.test(k)),false);
+ assert.equal(panel.items[0].publishedAt,undefined);assert.equal(Object.keys(r.headers).some(k=>/cookie|authorization/i.test(k)),false);
 });
 test("Timetable navigation resets pages for a new day, preserves failed selection and returns to today",async()=>{
  const calls=[];let fail=false;const p=activate({host:{fetch:async r=>{calls.push(JSON.parse(r.body).variables);return fail?{status:503,body:"offline"}:response(r);}}});
