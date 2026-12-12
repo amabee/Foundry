@@ -13,6 +13,27 @@
       "liveResultCount": 30,
       "requiresSdk": "1.8.0",
       "ongoingAvailabilityGuarantee": false
+    },
+    {
+      "id": "vestra-anilist-forums",
+      "status": "verified",
+      "checks": [
+        "5 offline fixtures passed in Node and real Vestra QuickJS",
+        "Native SDK panel schema accepted public live thread results",
+        "20 recently active threads and 20 on the next page",
+        "20 new threads and 20 release discussions",
+        "Only network permission and graphql.anilist.co were used; no authentication",
+        "Failed navigation retained the last successful page; errors caused no automatic retry"
+      ],
+      "liveResultCounts": {
+        "active": 20,
+        "activePage2": 20,
+        "recent": 20,
+        "releases": 20
+      },
+      "requiresSdk": "1.8.0",
+      "minimumNovaVersion": "0.2.14",
+      "ongoingAvailabilityGuarantee": false
     }
   ]
 }

@@ -233,5 +233,9 @@
   "anime-news": {
     "status": "available",
     "lang": "en"
+  },
+  "anilist-forums": {
+    "status": "available",
+    "lang": "en"
   }
 }
