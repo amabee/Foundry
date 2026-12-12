@@ -11,6 +11,10 @@
     "status": "available",
     "previouslyVerified": true
   },
+  "blender-open-movies": {
+    "status": "available",
+    "previouslyVerified": true
+  },
   "vixsrc": {
     "status": "available"
   },
