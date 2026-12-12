@@ -264,5 +264,9 @@
   "anime-recommendations": {
     "status": "available",
     "lang": "en"
+  },
+  "anime-trailers": {
+    "status": "available",
+    "lang": "en"
   }
 }
