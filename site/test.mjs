@@ -76,4 +76,4 @@ test("install links never accept executable or insecure URLs", () => {
   for (const e of data.entries) assert.ok(safeUrl(e.manifestURI));
 });
 
-test("plugin browsing ignores source-only category and language filters",()=>{const rows=filterEntries(data.entries,{...readState(""),tab:"plugins",category:"manga",lang:"fr"});assert.deepEqual(rows.map(e=>e.id),["vestra-anime-news","vestra-anilist-forums"]);assert.equal(rows[0].sdkVersion,"1.8.0");});
+test("plugin browsing ignores source-only category and language filters",()=>{const rows=filterEntries(data.entries,{...readState(""),tab:"plugins",category:"manga",lang:"fr"});assert.deepEqual(rows.map(e=>e.id),["vestra-anilist-forums","vestra-anime-news"]);assert.ok(rows.every(e=>e.sdkVersion==="1.8.0"));});
