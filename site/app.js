@@ -178,6 +178,7 @@ function render() {
   } else if ($("#detail").open) $("#detail").close();
 }
 function showDetail(e) {
+  document.querySelector("#detail .dialog-top span").textContent=e.group==="plugins"?"Plugin details":"Extension details";
   const manifest = safeUrl(e.manifestURI),
     source = safeUrl(e.website);
   $("#detail-content").innerHTML =

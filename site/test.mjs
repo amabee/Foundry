@@ -75,3 +75,5 @@ test("install links never accept executable or insecure URLs", () => {
   assert.equal(safeUrl("http://example.com"), null);
   for (const e of data.entries) assert.ok(safeUrl(e.manifestURI));
 });
+
+test("plugin browsing ignores source-only category and language filters",()=>{const rows=filterEntries(data.entries,{...readState(""),tab:"plugins",category:"manga",lang:"fr"});assert.deepEqual(rows.map(e=>e.id),["vestra-anime-news"]);assert.equal(rows[0].sdkVersion,"1.8.0");});
