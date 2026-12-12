@@ -6,7 +6,7 @@
       "mode": "independent-native-feature",
       "status": "verified",
       "reference": "https://github.com/Seanime-contributions/aninewsnet-seanime",
-      "notes": "Reference repository unavailable through GitHub API at verification; no upstream code copied. Native public-RSS implementation, SDK 1.8."
+      "notes": "Reference repository unavailable through GitHub API at verification; no upstream code copied. Native public-RSS implementation, SDK 1.8. Visual preview update v1.1 independently reads public article og:image metadata; requires SDK 1.9."
     },
     {
       "folder": "anilist-forums",

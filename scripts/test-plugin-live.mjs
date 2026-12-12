@@ -19,6 +19,18 @@ try {
     assert.match(next.description, /^Page 2\./);
     nextPageItems = next.items.length;
   }
+  let previews;
+  if (name === "anime-news") {
+    previews = 0;
+    for (const item of result.items.slice(0, 3)) {
+      const value = runtime.sdk.pluginPreviewSchema.parse(await runtime.call("getPreview", [panel, item.id]));
+      if (!value.imageUrl) continue;
+      assert(value.imageUrl.startsWith("https://www.animenewsnetwork.com/"));
+      const bytes = await runtime.sdk.safeFetchBytes({url:value.imageUrl,maxBytes:2097152,timeoutMs:8000});
+      assert(bytes.length > 0); previews++;
+    }
+    assert(previews, "No public story previews were available.");
+  }
   const otherPanels = {};
   if (name === "anilist-forums") for (const id of ["recent", "releases"]) {
     const value = runtime.sdk.pluginPanelSchema.parse(await runtime.call("getPanel", [id]));
@@ -27,5 +39,5 @@ try {
     otherPanels[id] = value.items.length;
   }
   console.log(JSON.stringify({ plugin: runtime.manifest.id, panel, items: result.items.length,
-    nextPageItems, otherPanels, permissions: runtime.manifest.permissions, hosts: runtime.manifest.hosts, validPublisherLinks }));
+    nextPageItems, otherPanels, previews, permissions: runtime.manifest.permissions, hosts: runtime.manifest.hosts, validPublisherLinks }));
 } finally { await runtime.dispose(); }
