@@ -123,7 +123,7 @@
   "mangaball": {
     "status": "experimental",
     "lang": "multi",
-    "reason": "Search and 4228 multilingual chapters verified; image CDN returns HTTP 403"
+    "reason": "Search and chapters work on mangaball.net. The image CDN still returns HTTP 403."
   },
   "mangadot": {
     "status": "experimental",
