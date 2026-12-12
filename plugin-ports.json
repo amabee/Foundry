@@ -23,6 +23,14 @@
       "status": "verified",
       "reference": "https://github.com/rinkerbel/rinkerbel-seanime-extensions/tree/main/plugins/AniList%20Timetable",
       "notes": "Independent public GraphQL airing-schedule implementation with UTC-day navigation and pagination. No upstream implementation code copied. Personal-list filtering and Schedule-page integration are not part of this port."
+    },
+    {
+      "folder": "watch-order",
+      "name": "Watch Order",
+      "mode": "independent-native-feature",
+      "reference": "https://github.com/Bas1874/Watch-Order-Seanime",
+      "notes": "Independent public AniList relation browsing with an anime detail entry point.",
+      "status": "verified"
     }
   ],
   "followUps": [

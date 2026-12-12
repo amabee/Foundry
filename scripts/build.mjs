@@ -25,4 +25,4 @@ await build({absWorkingDir:root,entryPoints:["extensions/anime-news/src/source.j
 
 await build({absWorkingDir:root,entryPoints:["extensions/anilist-forums/src/source.js"],outfile:"extensions/anilist-forums/index.js",bundle:true,format:"esm",platform:"neutral",target:"es2020",legalComments:"inline"});
 
-for (const name of ["anilist-timetable","mangapill"]) await build({absWorkingDir:root,entryPoints:[`extensions/${name}/src/source.js`],outfile:`extensions/${name}/index.js`,bundle:true,format:"esm",platform:"neutral",target:"es2020",legalComments:"inline"});
+for (const name of ["anilist-timetable","mangapill","watch-order"]) await build({absWorkingDir:root,entryPoints:[`extensions/${name}/src/source.js`],outfile:`extensions/${name}/index.js`,bundle:true,format:"esm",platform:"neutral",target:"es2020",legalComments:"inline"});

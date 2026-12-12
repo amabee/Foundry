@@ -247,5 +247,9 @@
     "status": "available",
     "lang": "en",
     "previouslyVerified": true
+  },
+  "watch-order": {
+    "status": "available",
+    "lang": "en"
   }
 }
