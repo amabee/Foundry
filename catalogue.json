@@ -251,5 +251,10 @@
   "watch-order": {
     "status": "available",
     "lang": "en"
+  },
+  "animeworld": {
+    "status": "available",
+    "lang": "it",
+    "previouslyVerified": true
   }
 }
