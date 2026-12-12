@@ -10,7 +10,7 @@ export function nativeActivate(name,{host},role="manga-source") {
  let loading;
  const request=async request=>({headers:{},url:request.url,statusText:'Fixture',...await host.fetch(request)});
  const load=()=>loading??=(role==='plugin'?openPluginRuntime(name,process.env.VESTRA_CHECKOUT??resolve('../Vestra'),request):role==='stream-source'?openAnimeRuntime(name,request):openMangaRuntime(name,process.env.VESTRA_CHECKOUT??resolve('../Vestra'),request)).then(runtime=>{runtimes.add(runtime);return runtime;});
- const methods=role==='plugin'?['getPanel']:role==='stream-source'?['search','getEpisodes','getStreams']:['search','searchPage','getChapters','getPages'];
+ const methods=role==='plugin'?['getPanel','runAction']:role==='stream-source'?['search','getEpisodes','getStreams']:['search','searchPage','getChapters','getPages'];
  return Object.fromEntries(methods.map(method=>[method,async(...args)=>{
   const runtime=await load(),value=await runtime.call(method,args);
   if(role==='plugin'){runtime.sdk.pluginPanelSchema.parse(value);return value;}

@@ -22,3 +22,5 @@ for (const name of ["hentai2read","hentaiera","mangabuddy","mangakatana","mangah
 console.log("Built native source payloads with their distribution license notices.");
 
 await build({absWorkingDir:root,entryPoints:["extensions/anime-news/src/source.js"],outfile:"extensions/anime-news/index.js",bundle:true,format:"esm",platform:"neutral",target:"es2020",legalComments:"inline"});
+
+await build({absWorkingDir:root,entryPoints:["extensions/anilist-forums/src/source.js"],outfile:"extensions/anilist-forums/index.js",bundle:true,format:"esm",platform:"neutral",target:"es2020",legalComments:"inline"});

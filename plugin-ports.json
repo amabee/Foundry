@@ -7,6 +7,14 @@
       "status": "verified",
       "reference": "https://github.com/Seanime-contributions/aninewsnet-seanime",
       "notes": "Reference repository unavailable through GitHub API at verification; no upstream code copied. Native public-RSS implementation, SDK 1.8."
+    },
+    {
+      "folder": "anilist-forums",
+      "name": "AniList Forums",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://github.com/nnotwen/n-seanime-extensions/tree/master/plugins/Anilist%20Forums",
+      "notes": "Independent implementation of public forum browsing against the documented AniList API; no upstream implementation code copied. Read-only SDK 1.8 panels; authenticated mutations and comments are outside this port."
     }
   ]
 }

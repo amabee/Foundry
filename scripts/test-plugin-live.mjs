@@ -1,4 +1,31 @@
-import {openPluginRuntime} from "./plugin-runtime.mjs";import {resolve} from "node:path";
-if(process.argv[2]!=="--live"||process.argv[3]!=="anime-news")throw Error("Use --live anime-news for the public RSS check.");
-const runtime=await openPluginRuntime("anime-news",process.env.VESTRA_CHECKOUT??resolve("../Vestra"));
-try{const result=runtime.sdk.pluginPanelSchema.parse(await runtime.call("getPanel",["latest"]));if(!result.items.length)throw Error("The live feed returned no headlines.");console.log(JSON.stringify({plugin:runtime.manifest.id,panel:"latest",articles:result.items.length,permissions:runtime.manifest.permissions,hosts:runtime.manifest.hosts,validPublisherLinks:result.items.every(i=>i.url.startsWith("https://www.animenewsnetwork.com/"))}));}finally{await runtime.dispose();}
+import { openPluginRuntime } from "./plugin-runtime.mjs";
+import { resolve } from "node:path";
+import assert from "node:assert/strict";
+const name = process.argv[3];
+if (process.argv[2] !== "--live" || !["anime-news", "anilist-forums"].includes(name))
+  throw Error("Use --live anime-news or --live anilist-forums for an opt-in public network check.");
+const runtime = await openPluginRuntime(name, process.env.VESTRA_CHECKOUT ?? resolve("../Vestra"));
+try {
+  const panel = name === "anime-news" ? "latest" : "active";
+  const result = runtime.sdk.pluginPanelSchema.parse(await runtime.call("getPanel", [panel]));
+  assert(result.items.length, "The live panel returned no items.");
+  const validPublisherLinks = result.items.every(i => name === "anime-news"
+    ? i.url.startsWith("https://www.animenewsnetwork.com/")
+    : /^https:\/\/anilist\.co\/forum\/thread\/[1-9]\d*$/.test(i.url));
+  assert(validPublisherLinks);
+  let nextPageItems;
+  if (name === "anilist-forums" && result.actions.some(a => a.id === "next")) {
+    const next = runtime.sdk.pluginPanelSchema.parse(await runtime.call("runAction", [panel, "next"]));
+    assert.match(next.description, /^Page 2\./);
+    nextPageItems = next.items.length;
+  }
+  const otherPanels = {};
+  if (name === "anilist-forums") for (const id of ["recent", "releases"]) {
+    const value = runtime.sdk.pluginPanelSchema.parse(await runtime.call("getPanel", [id]));
+    assert(value.items.length, "The live " + id + " panel returned no threads.");
+    assert(value.items.every(i => /^https:\/\/anilist\.co\/forum\/thread\/[1-9]\d*$/.test(i.url)));
+    otherPanels[id] = value.items.length;
+  }
+  console.log(JSON.stringify({ plugin: runtime.manifest.id, panel, items: result.items.length,
+    nextPageItems, otherPanels, permissions: runtime.manifest.permissions, hosts: runtime.manifest.hosts, validPublisherLinks }));
+} finally { await runtime.dispose(); }
