@@ -55,6 +55,14 @@
       "status": "verified",
       "reference": "https://docs.anilist.co/reference/object/media",
       "notes": "Public AniList trailer lookup with host-specific video ID validation."
+    },
+    {
+      "folder": "voice-cast",
+      "name": "Voice Cast",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://docs.anilist.co/guide/graphql/connections",
+      "notes": "Public Japanese and English cast lookup via AniList character edges."
     }
   ],
   "followUps": [

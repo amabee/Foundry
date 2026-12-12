@@ -268,5 +268,9 @@
   "anime-trailers": {
     "status": "available",
     "lang": "en"
+  },
+  "voice-cast": {
+    "status": "available",
+    "lang": "en"
   }
 }
