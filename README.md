@@ -110,3 +110,7 @@ Vestra retains a pinned, SHA-256-verified offline snapshot for bundled listings.
 Extension history was extracted from `amabee/Vestra`'s `extensions/` directory at Vestra commit `1e319b70f5d98e3e42af0814109d9322c1804ce2`. Application code, account data, local configuration and unrelated Git history were not copied.
 
 MIT; see [LICENSE](LICENSE). Preserve upstream attribution in source files. Never commit account tokens, credentials or private media URLs.
+
+## Native plugins
+
+Anime News is the first native Foundry plugin. It reads Anime News Network’s public RSS feed and renders a headlines panel in Nova. Plugins require SDK 1.8 support; install and permission review use the same flow as sources. Plugin code remains in the isolated runtime and contributes validated data rather than page scripts or HTML. See `plugin-ports.json` for the one-by-one port record.

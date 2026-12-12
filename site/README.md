@@ -1,6 +1,6 @@
 # Foundry marketplace
 
-The Extensions and Plugins catalogue uses the repository’s published registry, local source artwork and manifest permissions. Blocked sources stay excluded; experimental availability is shown honestly. Adult sources are hidden until the visitor opts in. Plugins have an empty state until the registry publishes one.
+The Extensions and Plugins catalogue uses the repository’s published registry, local source artwork and manifest permissions. Blocked sources stay excluded; experimental availability is shown honestly. Adult sources are hidden until the visitor opts in. Native plugins are listed in the Plugins tab; install details show their minimum SDK version.
 
 From the Foundry repository:
 

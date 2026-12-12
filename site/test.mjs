@@ -36,7 +36,7 @@ test("default browsing hides adult sources and keeps honest experimental status"
     false,
   );
   const all = filterEntries(data.entries, { ...s, adult: true });
-  assert.equal(all.length, data.entries.length);
+  assert.equal(all.length, data.entries.filter(e=>e.group==="extensions").length);
   assert.ok(all.some((e) => e.status === "experimental" && e.reason));
   assert.equal(
     filterEntries(all, { ...s, adult: true, experimental: false }).some(

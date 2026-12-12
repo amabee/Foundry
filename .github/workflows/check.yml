@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           repository: amabee/Vestra
-          ref: b00340063027b09a8cca5a7936fc3b2428849422
+          ref: d2c78811eed6f0d2bc8f0d0759a63b4dcccb5245
           path: .compat/vestra
       - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4

@@ -20,3 +20,5 @@ function notice(name) { const value = (adapted.has(name) ? upstreamNotice : '') 
 for (const name of ["hentai2read","hentaiera","mangabuddy","mangakatana","mangahub","asurascans","atsumaru","fanfox","kuramanga","lelmanga","mangafreak","ravenscans","mangastash","manganato","komiku","mynimekumanga","mangaworldadult","animesama","taiyo","xcomic","mangaball","mangadot","mangafire","animegg","animeheaven","animesaturnmirror","animeunion","animeunitymirror","animetoast","shonen","anitube","mynimeku","donghuastream","nontonanime","animeav1","hentaisaturn","hentaiworld","shiro","aniworld","animetvplus","mangadex","weebcentral"]) await build({absWorkingDir:root,entryPoints:[`extensions/${name}/src/source.js`],outfile:`extensions/${name}/index.js`,bundle:true,format:"esm",platform:"neutral",target:"es2020",legalComments:"inline",banner:notice(name)});
 
 console.log("Built native source payloads with their distribution license notices.");
+
+await build({absWorkingDir:root,entryPoints:["extensions/anime-news/src/source.js"],outfile:"extensions/anime-news/index.js",bundle:true,format:"esm",platform:"neutral",target:"es2020",legalComments:"inline"});
