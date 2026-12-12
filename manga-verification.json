@@ -127,7 +127,7 @@
     },
     {
       "source": "vestra-mangaball",
-      "checkedAt": "2026-11-04T09:33:56.639Z",
+      "checkedAt": "2026-12-12T14:48:30.722Z",
       "searchResults": 24,
       "secondPageResults": 24,
       "hasMore": true,
@@ -136,10 +136,10 @@
       "imageHosts": [
         "bulbasaur.poke-black-and-white.net"
       ],
-      "sampleStatus": null,
-      "sampleScope": "metadata only",
+      "sampleStatus": 403,
+      "sampleScope": "reader image request denied",
       "status": "experimental",
-      "note": "Search and 4228 multilingual chapters verified; image CDN returns HTTP 403"
+      "note": "Search, pagination and chapters verified on mangaball.net. Image CDN still returns HTTP 403."
     },
     {
       "source": "vestra-mangabuddy",
