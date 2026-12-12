@@ -256,5 +256,9 @@
     "status": "available",
     "lang": "it",
     "previouslyVerified": true
+  },
+  "anime-themes": {
+    "status": "available",
+    "lang": "en"
   }
 }
