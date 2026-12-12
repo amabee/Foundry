@@ -39,6 +39,14 @@
       "status": "verified",
       "reference": "https://github.com/AnimeThemes/animethemes-server",
       "notes": "Uses the public GraphQL API to resolve AniList IDs and lists opening and ending clips. Inline playback requires a Nova build with the theme player."
+    },
+    {
+      "folder": "anime-recommendations",
+      "name": "Anime Recommendations",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://docs.anilist.co/reference/object/recommendation",
+      "notes": "Native read-only panel for public AniList recommendations."
     }
   ],
   "followUps": [

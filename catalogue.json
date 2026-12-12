@@ -260,5 +260,9 @@
   "anime-themes": {
     "status": "available",
     "lang": "en"
+  },
+  "anime-recommendations": {
+    "status": "available",
+    "lang": "en"
   }
 }
