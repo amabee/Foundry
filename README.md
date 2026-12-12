@@ -52,6 +52,7 @@ https://raw.githubusercontent.com/amabee/Foundry/main/extensions/registry.json
 | AniTVPlus | Native multi anime; Public metadata endpoints time out; offline Astro, playlist and subtitle fixtures pass |
 | MangaDex | Native English manga; public search, chapters, pages and raster bytes verified |
 | WeebCentral | Native English manga; full chapter list, ordered reader pages and raster bytes verified |
+| MangaPill | Native English manga; paged search, complete chapter lists and raster reader bytes verified |
 | MovieBox | Available; previously verified guest playback |
 | KissKH | Available; previously verified playback |
 | Internet Archive | Available; previously verified archival playback |
@@ -113,4 +114,6 @@ MIT; see [LICENSE](LICENSE). Preserve upstream attribution in source files. Neve
 
 ## Native plugins
 
-Native Foundry plugins include **Anime News** (public RSS headlines) and **AniList Forums** (recent, active and release-discussion threads with paging and publisher links). Both use network access only. AniList Forums runs in Nova v0.2.14 (SDK 1.8); Anime News v1.1 visual previews require SDK 1.9 in a newer Nova build. AniList Forums is read-only and does not use your account token. Plugins require SDK 1.8 support; install and permission review use the same flow as sources. Plugin code remains in the isolated runtime and contributes validated data rather than page scripts or HTML. See `plugin-ports.json` for the one-by-one port record.
+Native Foundry plugins include **Anime News** (public RSS headlines) and **AniList Forums** (recent, active and release-discussion threads with paging and publisher links), and **AniList Timetable** (public UTC-day airings with day navigation and paging). All three use network access only. AniList Forums and AniList Timetable run in Nova v0.2.14 (SDK 1.8); Anime News v1.1 visual previews require SDK 1.9 in a newer Nova build. AniList Forums is read-only and does not use your account token. Plugins require SDK 1.8 support; install and permission review use the same flow as sources. Plugin code remains in the isolated runtime and contributes validated data rather than page scripts or HTML. See `plugin-ports.json` for the one-by-one port record.
+
+Independent native manga implementations are recorded in `native-manga-ports.json`. Anime News’s reported installed-preview mismatch is tracked under `plugin-ports.json` follow-ups for the later stabilization pass.

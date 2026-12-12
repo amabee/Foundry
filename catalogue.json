@@ -237,5 +237,15 @@
   "anilist-forums": {
     "status": "available",
     "lang": "en"
+  },
+  "anilist-timetable": {
+    "status": "available",
+    "lang": "en",
+    "previouslyVerified": true
+  },
+  "mangapill": {
+    "status": "available",
+    "lang": "en",
+    "previouslyVerified": true
   }
 }
