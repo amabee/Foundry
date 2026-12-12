@@ -15,6 +15,22 @@
       "status": "verified",
       "reference": "https://github.com/nnotwen/n-seanime-extensions/tree/master/plugins/Anilist%20Forums",
       "notes": "Independent implementation of public forum browsing against the documented AniList API; no upstream implementation code copied. Read-only SDK 1.8 panels; authenticated mutations and comments are outside this port."
+    },
+    {
+      "folder": "anilist-timetable",
+      "name": "AniList Timetable",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://github.com/rinkerbel/rinkerbel-seanime-extensions/tree/main/plugins/AniList%20Timetable",
+      "notes": "Independent public GraphQL airing-schedule implementation with UTC-day navigation and pagination. No upstream implementation code copied. Personal-list filtering and Schedule-page integration are not part of this port."
+    }
+  ],
+  "followUps": [
+    {
+      "plugin": "vestra-anime-news",
+      "status": "deferred-at-user-request",
+      "issue": "User still sees the old list layout and escaped RSS markup after the v0.2.15 release. This suggests an older installed plugin payload, but installed version is not confirmed.",
+      "nextCheck": "Inspect installed-vs-bundled version and registry state; add a real installed-upgrade reconciliation test before changing preview fetching."
     }
   ]
 }

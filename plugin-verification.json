@@ -37,6 +37,24 @@
       "requiresSdk": "1.8.0",
       "minimumNovaVersion": "0.2.14",
       "ongoingAvailabilityGuarantee": false
+    },
+    {
+      "id": "vestra-anilist-timetable",
+      "status": "verified",
+      "requiresSdk": "1.8.0",
+      "minimumNovaVersion": "0.2.14",
+      "checks": [
+        "4 Node and real QuickJS fixtures cover UTC windows, navigation, adult exclusion and upstream failures",
+        "20 public airings returned for 2026-12-12 and 20 for 2026-12-13",
+        "No login token or personal data access was requested",
+        "Second page returned 9 further airings without truncation"
+      ],
+      "liveResultCounts": {
+        "today": 20,
+        "nextDay": 20,
+        "todayPage2": 9
+      },
+      "ongoingAvailabilityGuarantee": false
     }
   ]
 }

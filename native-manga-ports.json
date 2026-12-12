@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "folder": "mangapill",
+      "name": "MangaPill",
+      "mode": "independent-native-feature",
+      "reference": "https://github.com/trashpenguin/seanime-extensions/tree/main/mangapill",
+      "status": "verified",
+      "notes": "Independent adapter for the public site HTML; no upstream implementation code copied. Existing Vestra manga parsing helpers reused."
+    }
+  ]
+}

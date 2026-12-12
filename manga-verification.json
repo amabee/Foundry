@@ -326,6 +326,29 @@
       "sampleScope": "raster bytes",
       "status": "verified",
       "note": "verified"
+    },
+    {
+      "source": "vestra-mangapill",
+      "checkedAt": "2026-12-12T11:52:30.893Z",
+      "searchResults": 11,
+      "secondPageResults": 0,
+      "hasMore": false,
+      "chapters": 701,
+      "pages": 59,
+      "imageHosts": [
+        "cdn.readdetectiveconan.com"
+      ],
+      "sampleStatus": 206,
+      "sampleScope": "raster bytes",
+      "status": "verified",
+      "query": "Naruto",
+      "additionalPagination": {
+        "query": "one",
+        "firstPage": 50,
+        "secondPage": 42,
+        "hasMoreOnSecondPage": false
+      },
+      "emptySearchVerified": true
     }
   ]
 }
