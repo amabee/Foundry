@@ -31,14 +31,22 @@
       "reference": "https://github.com/Bas1874/Watch-Order-Seanime",
       "notes": "Independent public AniList relation browsing with an anime detail entry point.",
       "status": "verified"
+    },
+    {
+      "folder": "anime-themes",
+      "name": "AnimeThemes Player",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://github.com/AnimeThemes/animethemes-server",
+      "notes": "Uses the public GraphQL API to resolve AniList IDs and lists opening and ending clips. Inline playback requires a Nova build with the theme player."
     }
   ],
   "followUps": [
     {
       "plugin": "vestra-anime-news",
-      "status": "deferred-at-user-request",
+      "status": "installed-upgrade-verified",
       "issue": "User still sees the old list layout and escaped RSS markup after the v0.2.15 release. This suggests an older installed plugin payload, but installed version is not confirmed.",
-      "nextCheck": "Inspect installed-vs-bundled version and registry state; add a real installed-upgrade reconciliation test before changing preview fetching."
+      "nextCheck": "The installed Nova v0.2.16 profile contains Anime News 1.1.0. The live preview path is tested separately."
     }
   ]
 }
