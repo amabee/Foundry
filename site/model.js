@@ -39,8 +39,8 @@ export function filterEntries(entries, s) {
         e.group === s.tab &&
         (s.adult || !e.adult) &&
         (s.experimental || e.status !== "experimental") &&
-        (s.category === "all" || e.category === s.category) &&
-        (s.lang === "all" || e.lang === s.lang) &&
+        (s.tab === "plugins" || s.category === "all" || e.category === s.category) &&
+        (s.tab === "plugins" || s.lang === "all" || e.lang === s.lang) &&
         (!q ||
           [
             e.name,

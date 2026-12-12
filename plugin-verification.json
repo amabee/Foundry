@@ -1,0 +1,18 @@
+{
+  "checkedOn": "2026-12-12",
+  "plugins": [
+    {
+      "id": "vestra-anime-news",
+      "status": "verified",
+      "checks": [
+        "3 offline RSS fixtures passed in Node and Vestra QuickJS",
+        "Native SDK panel schema accepted live results",
+        "30 headlines returned from the public RSS endpoint",
+        "Only network permission and the publisher host were used"
+      ],
+      "liveResultCount": 30,
+      "requiresSdk": "1.8.0",
+      "ongoingAvailabilityGuarantee": false
+    }
+  ]
+}

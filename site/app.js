@@ -75,7 +75,7 @@ function preview(s) {
   return s.length > 86 ? s.slice(0, 83).replace(/\s+\S*$/, "") + "…" : s;
 }
 function card(e) {
-  const kind = categories[e.category] || "Plugin";
+  const kind = e.group === "plugins" ? "Plugin" : categories[e.category];
   return (
     '<article class="extension-card"><div class="card-heading">' +
     logo(e) +
@@ -149,7 +149,7 @@ function render() {
   $("#list").classList.toggle("is-empty", !rows.length);
   $("#list").innerHTML = rows.length
     ? rows.map(card).join("")
-    : state.tab === "plugins"
+    : state.tab === "plugins" && total === 0
       ? '<section class="empty"><svg class="empty-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14h10v-3a6 6 0 0 1 12 0v3h10v10h-3a6 6 0 0 0 0 12h3v7H8V32h3a6 6 0 0 0 0-12H8z"/></svg><h3>More room to make it yours.</h3><p>No plugins are published in Foundry yet. This is where they’ll live when they’re ready.</p><a class="primary" href="https://github.com/amabee/Foundry/issues" target="_blank" rel="noopener noreferrer">Suggest a plugin</a></section>'
       : '<section class="empty"><h3>No matches this time.</h3><p>Try a different search, language, or category.</p><button class="primary" data-reset>Clear filters</button></section>';
   $$("#list img").forEach((img) =>
@@ -178,6 +178,7 @@ function render() {
   } else if ($("#detail").open) $("#detail").close();
 }
 function showDetail(e) {
+  document.querySelector("#detail .dialog-top span").textContent=e.group==="plugins"?"Plugin details":"Extension details";
   const manifest = safeUrl(e.manifestURI),
     source = safeUrl(e.website);
   $("#detail-content").innerHTML =
@@ -203,7 +204,7 @@ function showDetail(e) {
     '<dl class="detail-facts"><div><dt>Author</dt><dd>' +
     esc(e.author) +
     "</dd></div><div><dt>Category</dt><dd>" +
-    esc(categories[e.category] || "Plugin") +
+    esc(e.group === "plugins" ? "Plugin" : categories[e.category]) +
     "</dd></div><div><dt>SDK</dt><dd>" +
     esc(e.sdkVersion || "See manifest") +
     '</dd></div></dl><details class="permissions"><summary>Permissions & host access</summary><p>Vestra asks you to review these before installation.</p><ul>' +

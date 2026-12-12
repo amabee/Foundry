@@ -1,0 +1,12 @@
+{
+  "plugins": [
+    {
+      "folder": "anime-news",
+      "name": "Anime News",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://github.com/Seanime-contributions/aninewsnet-seanime",
+      "notes": "Reference repository unavailable through GitHub API at verification; no upstream code copied. Native public-RSS implementation, SDK 1.8."
+    }
+  ]
+}

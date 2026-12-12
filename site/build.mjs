@@ -70,7 +70,7 @@ for (const row of registry) {
         ? "plugins"
         : "extensions",
     category:
-      manifest.role === "manga-source"
+      manifest.role === "plugin" ? "plugin" : manifest.role === "manga-source"
         ? "manga"
         : row.type === "onlinestream-provider"
           ? "anime"

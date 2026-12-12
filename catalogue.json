@@ -229,5 +229,9 @@
     "status": "available",
     "lang": "en",
     "previouslyVerified": true
+  },
+  "anime-news": {
+    "status": "available",
+    "lang": "en"
   }
 }

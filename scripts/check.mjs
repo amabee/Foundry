@@ -23,7 +23,7 @@ for (const folder of folders) {
   assert.ok(!ids.has(manifest.id)); ids.add(manifest.id);
   assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
   assert.match(manifest.sdkVersion, /^1\.\d+\.\d+$/);
-  assert.ok(["stream-source","manga-source"].includes(manifest.role));
+  assert.ok(["stream-source","manga-source","plugin"].includes(manifest.role));
   assert.equal(manifest.main, "index.js");
   if (manifest.icon?.startsWith("https://raw.githubusercontent.com/amabee/Foundry/main/extensions/")) {
     const icon = new URL(manifest.icon);
@@ -31,7 +31,7 @@ for (const folder of folders) {
     const bytes = await readFile(join(root, "extensions", folder, icon.pathname.split("/").at(-1)));
     assert.ok(bytes.length > 0 && bytes.length <= 2 * 1024 * 1024, "Source logo must be bounded and committed.");
   }
-  assert.ok(manifest.hosts.length > 0 && manifest.hosts.length <= 256);
+  assert.ok(manifest.hosts.length <= 256 && (!manifest.permissions.includes("network") || manifest.hosts.length > 0));
   for (const host of manifest.hosts) assert.ok(/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(host) && host.includes(".") && !isIP(host), `Invalid host grant: ${host}`);
   for (const permission of manifest.permissions) assert.ok(["network", "network:session", "network:cookies"].includes(permission));
   for (const kind of manifest.kinds) assert.ok(["anime", "movie", "tv"].includes(kind));
@@ -46,7 +46,7 @@ for (const folder of folders) {
     extensionId: manifest.id, log() {},
     async fetch() { networkCalls++; throw Error("Activation must not access the network."); },
   } });
-  for (const method of (manifest.role==="manga-source"?["search","searchPage","getChapters","getPages"]:["search", "getEpisodes", "getStreams"])) assert.equal(typeof provider[method], "function", `${manifest.id} lacks ${method}`);
+  for (const method of (manifest.role==="plugin"?["getPanel"]:manifest.role==="manga-source"?["search","searchPage","getChapters","getPages"]:["search", "getEpisodes", "getStreams"])) assert.equal(typeof provider[method], "function", `${manifest.id} lacks ${method}`);
   if (manifest.discovery) assert.equal(typeof provider.browse, "function", `${manifest.id} lacks browse`);
   if (manifest.catalogueSource === "tmdb") assert.equal(typeof provider.matchCatalogue, "function");
 }
