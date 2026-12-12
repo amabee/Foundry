@@ -47,6 +47,14 @@
       "status": "verified",
       "reference": "https://docs.anilist.co/reference/object/recommendation",
       "notes": "Native read-only panel for public AniList recommendations."
+    },
+    {
+      "folder": "anime-trailers",
+      "name": "Anime Trailers",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://docs.anilist.co/reference/object/media",
+      "notes": "Public AniList trailer lookup with host-specific video ID validation."
     }
   ],
   "followUps": [
