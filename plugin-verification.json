@@ -5,14 +5,17 @@
       "id": "vestra-anime-news",
       "status": "verified",
       "checks": [
-        "3 offline RSS fixtures passed in Node and Vestra QuickJS",
+        "5 RSS/preview fixtures passed in Node and real Vestra QuickJS",
         "Native SDK panel schema accepted live results",
         "30 headlines returned from the public RSS endpoint",
-        "Only network permission and the publisher host were used"
+        "Only network permission and the publisher host were used",
+        "5 live publisher story previews and raster image downloads passed",
+        "Metadata is lazy and bounded; unsafe and missing images use fallback cards"
       ],
       "liveResultCount": 30,
-      "requiresSdk": "1.8.0",
-      "ongoingAvailabilityGuarantee": false
+      "requiresSdk": "1.9.0",
+      "ongoingAvailabilityGuarantee": false,
+      "livePreviewCount": 5
     },
     {
       "id": "vestra-anilist-forums",
