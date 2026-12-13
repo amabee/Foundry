@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { activate as activateExt } from "../extensions/ext-torrents/index.js";
 import { activate as activateMikan } from "../extensions/mikan-torrents/index.js";
 import { activate as activateTokyo } from "../extensions/tokyo-toshokan-raws/index.js";
 import { activate as activateTorrentio } from "../extensions/torrentio-torrents/index.js";
@@ -7,6 +8,19 @@ import { activate as activateTorrentio } from "../extensions/torrentio-torrents/
 const hash = "a".repeat(40);
 const magnet = "magnet:?xt=urn:btih:" + hash.toUpperCase();
 const rss = (body) => "<rss><channel>" + body + "</channel></rss>";
+
+test("EXT Torrents returns canonical magnets from the Anime category only", async () => {
+  const source = activateExt({ host: { async fetch({ url }) {
+    assert.equal(url, "https://extto.org/get-posts/order:-a:category:Anime:keywords:A%20%26%20B/?format=json");
+    return { status: 200, body: JSON.stringify({ results: [
+      { n: "A & B", c: "Anime", h: hash, se: 10 },
+      { n: "Other category", c: "XXX", h: "b".repeat(40), se: 99 },
+      { n: "Missing hash", c: "Anime", h: "invalid", se: 5 },
+      { n: "Duplicate", c: "Anime", h: hash, se: 2 },
+    ] }) };
+  } } });
+  assert.deepEqual(await source.searchTorrents("A & B"), [{ name: "A & B", link: magnet, seeds: 10 }]);
+});
 
 test("Mikan accepts hash-named enclosures from its own host", async () => {
   const source = activateMikan({ host: { async fetch({ url }) {
