@@ -405,5 +405,10 @@
     "status": "available",
     "lang": "multi",
     "previouslyVerified": true
+  },
+  "acg-rip-torrents": {
+    "status": "blocked",
+    "lang": "multi",
+    "reason": "Needs a Nova release with guarded ACG.RIP torrent-file support."
   }
 }

@@ -29,6 +29,12 @@ function torrentRows(rows) {
   return [...result.values()];
 }
 
+// extensions/nyaa/src/community-torrents.js
+function magnetHash(value) {
+  if (typeof value !== "string" || !/^magnet:\?/i.test(value)) return;
+  return /(?:[?&])xt=urn:btih:([a-f0-9]{40}|[a-z2-7]{32})(?=[&"'<>]|\s|$)/i.exec(value)?.[1];
+}
+
 // extensions/animetosho-torrents/src/source.js
 function activate({ host }) {
   return {
@@ -45,8 +51,8 @@ function activate({ host }) {
       return torrentRows(
         rows.slice(0, 100).map((row) => ({
           name: row?.title || row?.torrent_name,
-          hash: row?.info_hash,
-          seeds: row?.seeders
+          hash: /^[a-f0-9]{40}$/i.test(row?.info_hash) ? row.info_hash : magnetHash(row?.magnet_uri),
+          seeds: /^\d+$/.test(row?.seeders) ? Number(row.seeders) : null
         }))
       );
     }

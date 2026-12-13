@@ -1,7 +1,7 @@
 {
   "id": "vestra-anilist-forums",
   "name": "AniList Forums",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "sdkVersion": "1.8.0",
   "main": "index.js",
   "role": "plugin",
@@ -73,5 +73,6 @@
       }
     ],
     "events": []
-  }
+  },
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/anilist-forums/icon.svg"
 }

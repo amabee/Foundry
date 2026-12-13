@@ -1,7 +1,7 @@
 {
   "id": "vestra-animetosho-torrents",
   "name": "Anime Tosho NEW",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "index.js",
   "sdkVersion": "1.11.0",
   "role": "torrent-source",
@@ -14,5 +14,6 @@
   ],
   "author": "Vestra",
   "description": "Search the successor Anime Tosho feed by title. Requires Nova 0.2.23 or later.",
-  "homepage": "https://animetosho.net"
+  "homepage": "https://animetosho.net",
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/animetosho-torrents/icon.png"
 }

@@ -1,7 +1,7 @@
 {
   "id": "vestra-animeworld",
   "name": "AnimeWorld",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "sdkVersion": "1.6.0",
   "main": "index.js",
   "role": "stream-source",
@@ -16,5 +16,6 @@
   ],
   "author": "Vestra contributors",
   "homepage": "https://www.animeworld.ac",
-  "description": "AnimeWorld search and playback for Italian editions."
+  "description": "AnimeWorld search and playback for Italian editions.",
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/animeworld/icon.png"
 }

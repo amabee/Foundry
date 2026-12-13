@@ -53,7 +53,7 @@ for (const row of registry) {
   let icon = null;
   const localFiles = await readdir(join(repo, "extensions", folder));
   const local = localFiles.find((n) =>
-    /^icon\.(webp|png|jpg|svg|ico)$/.test(n),
+    /^icon\.(webp|png|jpe?g|gif|svg|ico)$/.test(n),
   );
   if (local) {
     icon = "./assets/" + folder + "-" + local;

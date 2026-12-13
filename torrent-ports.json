@@ -1,6 +1,7 @@
 {
   "snapshot": "https://raw.githubusercontent.com/Bas1874/Seanime-Marketplace/1077bd8802db32493555c4dd1697143c21634fda/Marketplace/Main.json",
   "bundles": [
+    "acg-rip-torrents",
     "acgnx-torrents",
     "anibt-torrents",
     "aniliberty-torrents",
@@ -26,7 +27,8 @@
   ],
   "listings": {
     "acg-rip-provider": {
-      "reason": "RSS returns .torrent files without a public infohash. Nova supports canonical magnets and Internet Archive torrent URLs."
+      "folder": "acg-rip-torrents",
+      "note": "Search adapter is ready. Publishing waits for Nova torrent-file support."
     },
     "Acgnx": {
       "folder": "acgnx-torrents"
@@ -68,7 +70,7 @@
       "folder": "knaben-torrents"
     },
     "lst": {
-      "reason": "Search requires a personal API credential. Nova currently has no native per-extension credential store."
+      "reason": "Nova has a main-process LST integration awaiting release and verification with a member account. Its API key and signed download URLs stay outside Foundry."
     },
     "mikan-project": {
       "folder": "mikan-torrents"

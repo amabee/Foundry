@@ -1,7 +1,7 @@
 {
   "id": "vestra-aniliberty-torrents",
   "name": "AniLiberty",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "index.js",
   "sdkVersion": "1.11.0",
   "role": "torrent-source",
@@ -14,5 +14,6 @@
   ],
   "author": "Vestra",
   "description": "Search AniLiberty releases with Russian audio. Requires Nova 0.2.23 or later.",
-  "homepage": "https://aniliberty.top"
+  "homepage": "https://aniliberty.top",
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/aniliberty-torrents/icon.png"
 }
