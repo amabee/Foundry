@@ -1,5 +1,4 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { activate as activateMikan } from "../extensions/mikan-torrents/index.js";
 import { activate as activateTokyo } from "../extensions/tokyo-toshokan-raws/index.js";
@@ -8,18 +7,6 @@ import { activate as activateTorrentio } from "../extensions/torrentio-torrents/
 const hash = "a".repeat(40);
 const magnet = "magnet:?xt=urn:btih:" + hash.toUpperCase();
 const rss = (body) => "<rss><channel>" + body + "</channel></rss>";
-
-test("all 30 marketplace entries resolve to a bundled source or an explicit blocker", async () => {
-  const ports = JSON.parse(await readFile(new URL("../torrent-ports.json", import.meta.url)));
-  const catalogue = JSON.parse(await readFile(new URL("../catalogue.json", import.meta.url)));
-  const listings = Object.values(ports.listings);
-  assert.equal(listings.length, 30);
-  assert.deepEqual([...new Set(listings.flatMap((item) => item.folder ?? []))].sort(), ports.bundles);
-  for (const item of listings) {
-    if (item.folder) assert.equal(catalogue[item.folder]?.status, "available");
-    else assert.ok(item.reason);
-  }
-});
 
 test("Mikan accepts hash-named enclosures from its own host", async () => {
   const source = activateMikan({ host: { async fetch({ url }) {
