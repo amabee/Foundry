@@ -419,5 +419,10 @@
   "torrentclaw": {
     "status": "available",
     "lang": "multi"
+  },
+  "anime-staff-credits": {
+    "status": "available",
+    "lang": "en",
+    "previouslyVerified": true
   }
 }
