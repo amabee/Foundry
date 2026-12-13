@@ -87,3 +87,31 @@ test("an empty feed is distinct from rate limiting and malformed API responses",
   await assert.rejects(() => plugin.getPanel("top"), /could not load/);
   await assert.rejects(() => plugin.getPanel("constructor"), /Unknown/);
 });
+
+test("title reviews use the exact anime ID and ignore mismatched responses", async () => {
+  let calls = 0;
+  const plugin = activate({
+    host: {
+      async fetch(request) {
+        calls++;
+        assert.equal(JSON.parse(request.body).variables.mediaId, 42);
+        return response([
+          { ...review, mediaId: 42 },
+          { ...review, mediaId: 2, id: 10 },
+        ]);
+      },
+    },
+  });
+  assert.deepEqual((await plugin.getPanel("title")).items, []);
+  await assert.rejects(
+    () => plugin.getPanel("title", { animeId: "42" }),
+    /Invalid/,
+  );
+  assert.equal(calls, 0);
+  const result = await plugin.getPanel("title", { animeId: 42 });
+  assert.equal(result.title, "Reviews · Example");
+  assert.deepEqual(
+    result.items.map(({ id }) => id),
+    ["review-42"],
+  );
+});

@@ -1,9 +1,9 @@
 {
   "id": "vestra-anime-reviews",
   "name": "Anime Reviews",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "main": "index.js",
-  "sdkVersion": "1.8.0",
+  "sdkVersion": "1.10.0",
   "role": "plugin",
   "kinds": [],
   "permissions": ["network"],
@@ -14,7 +14,12 @@
   "plugin": {
     "panels": [
       { "id": "recent", "title": "Recent reviews" },
-      { "id": "top", "title": "Top-rated reviews" }
+      { "id": "top", "title": "Top-rated reviews" },
+      {
+        "id": "title",
+        "title": "Reviews for this anime",
+        "context": "anilist-anime"
+      }
     ]
   }
 }
