@@ -5,10 +5,10 @@ const panels = {
   top: { title: "Top-rated reviews", sort: "RATING_DESC" },
 };
 
-const query = `query AnimeReviews($sort: [ReviewSort], $limit: Int!) {
+const query = `query AnimeReviews($sort: [ReviewSort], $limit: Int!, $mediaId: Int) {
   Page(perPage: $limit) {
-    reviews(mediaType: ANIME, sort: $sort) {
-      id summary score private createdAt
+    reviews(mediaType: ANIME, sort: $sort, mediaId: $mediaId) {
+      id mediaId summary score private createdAt
       user { name }
       media { type isAdult title { english romaji native } }
     }
@@ -62,12 +62,29 @@ function reviewItem(review) {
 
 export function activate({ host }) {
   return {
-    async getPanel(panelId) {
-      if (!Object.hasOwn(panels, panelId))
+    async getPanel(panelId, context) {
+      const selected = panelId === "title";
+      const mediaId = selected ? context?.animeId : undefined;
+      if (selected && mediaId === undefined) {
+        return {
+          title: "Reviews for this anime",
+          items: [],
+          emptyMessage:
+            "Open an AniList anime and choose Anime tools → Reviews.",
+        };
+      }
+      if (
+        selected &&
+        (!Number.isInteger(mediaId) || mediaId < 1 || mediaId > 2147483647)
+      )
+        throw Error("Invalid AniList anime ID.");
+      if (!selected && !Object.hasOwn(panels, panelId))
         throw Error("Unknown Anime Reviews panel.");
       if (!host.fetch)
         throw Error("Anime Reviews needs permission to connect to AniList.");
-      const { title, sort } = panels[panelId];
+      const { title, sort } = selected
+        ? { title: "Reviews for this anime", sort: panels.top.sort }
+        : panels[panelId];
       const response = await host.fetch({
         url: API,
         method: "POST",
@@ -77,7 +94,7 @@ export function activate({ host }) {
         },
         body: JSON.stringify({
           query,
-          variables: { sort: [sort], limit: LIMIT },
+          variables: { sort: [sort], limit: LIMIT, mediaId },
         }),
       });
       if (response.status === 429)
@@ -107,11 +124,15 @@ export function activate({ host }) {
 
       const items = new Map();
       for (const review of reviews) {
+        if (selected && review?.mediaId !== mediaId) continue;
         const item = reviewItem(review);
         if (item && !items.has(item.id)) items.set(item.id, item);
       }
       return {
-        title,
+        title:
+          selected && items.size
+            ? ("Reviews · " + items.values().next().value.title).slice(0, 120)
+            : title,
         description:
           "Browse public AniList review summaries and scores. Reviews may contain spoilers.",
         items: [...items.values()],
