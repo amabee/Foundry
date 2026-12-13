@@ -79,6 +79,14 @@
       "status": "verified",
       "reference": "https://docs.anilist.co/reference/object/mediaexternallink",
       "notes": "Read-only contextual panel for AniList streaming links on supported services. Availability depends on region."
+    },
+    {
+      "folder": "anime-stats",
+      "name": "Anime Stats",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://docs.anilist.co/reference/object/media",
+      "notes": "Read-only aggregate ratings and watch statuses for the selected AniList anime."
     }
   ],
   "followUps": [

@@ -1,0 +1,28 @@
+{
+  "id": "vestra-anime-stats",
+  "name": "Anime Stats",
+  "version": "1.0.0",
+  "sdkVersion": "1.10.0",
+  "main": "index.js",
+  "role": "plugin",
+  "kinds": [],
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "graphql.anilist.co"
+  ],
+  "author": "Vestra contributors",
+  "homepage": "https://anilist.co",
+  "description": "See the AniList community’s ratings, favourites, and watch statuses for the selected anime.",
+  "plugin": {
+    "panels": [
+      {
+        "id": "stats",
+        "title": "Anime stats",
+        "context": "anilist-anime"
+      }
+    ]
+  },
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/anime-stats/icon.png"
+}

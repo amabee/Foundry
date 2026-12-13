@@ -429,5 +429,10 @@
     "status": "available",
     "lang": "multi",
     "previouslyVerified": true
+  },
+  "anime-stats": {
+    "status": "available",
+    "lang": "en",
+    "previouslyVerified": true
   }
 }
