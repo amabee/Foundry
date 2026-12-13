@@ -10,6 +10,7 @@
     "anirena-torrents",
     "archive-video-torrents",
     "dkb-torrents",
+    "ext-torrents",
     "knaben-torrents",
     "mikan-torrents",
     "nekobt-torrents",
@@ -58,13 +59,14 @@
       "folder": "nyaa-basic-torrents"
     },
     "darkmahou-provider": {
-      "reason": "The public search response returned a placeholder. The community adapter relies on cookies and another origin to resolve results."
+      "reason": "The new darkmahou.cc site has a public catalogue and RSS, but sample releases use an interactive external download page. No direct public torrent feed was verified."
     },
     "dkb": {
       "folder": "dkb-torrents"
     },
     "ext": {
-      "reason": "The public search endpoint returned HTTP 403."
+      "folder": "ext-torrents",
+      "note": "Uses the public JSON search documented by extto.org. Results are limited to the Anime category."
     },
     "knaben": {
       "folder": "knaben-torrents"
@@ -106,7 +108,7 @@
       "folder": "tokyo-toshokan-raws"
     },
     "torrentclaw": {
-      "reason": "The public search endpoint returned HTTP 403."
+      "reason": "TorrentClaw documents a free per-user API key for scripted access. Unauthenticated API search returned HTTP 403; Nova needs a credential-backed integration."
     },
     "torrentio": {
       "folder": "torrentio-torrents"

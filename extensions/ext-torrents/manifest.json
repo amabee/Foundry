@@ -1,0 +1,19 @@
+{
+  "id": "vestra-ext-torrents",
+  "name": "EXT Torrents",
+  "version": "1.0.0",
+  "main": "index.js",
+  "sdkVersion": "1.11.0",
+  "role": "torrent-source",
+  "kinds": [],
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "extto.org"
+  ],
+  "author": "Vestra",
+  "description": "Search the Anime category of the public EXT Torrents index. Requires Nova 0.2.23 or later.",
+  "homepage": "https://extto.org",
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/ext-torrents/icon.png"
+}
