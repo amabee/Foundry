@@ -325,5 +325,85 @@
     "status": "available",
     "lang": "multi",
     "previouslyVerified": true
+  },
+  "acgnx-torrents": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
+  },
+  "anibt-torrents": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
+  },
+  "aniliberty-torrents": {
+    "status": "available",
+    "lang": "ru",
+    "previouslyVerified": true
+  },
+  "anime-garden-torrents": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
+  },
+  "anirena-torrents": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
+  },
+  "dkb-torrents": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
+  },
+  "knaben-torrents": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
+  },
+  "mikan-torrents": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
+  },
+  "nekobt-torrents": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
+  },
+  "subsplease-torrents": {
+    "status": "available",
+    "lang": "en",
+    "previouslyVerified": true
+  },
+  "piratebay-torrents": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
+  },
+  "tokyo-toshokan-torrents": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
+  },
+  "tokyo-toshokan-raws": {
+    "status": "available",
+    "lang": "ja",
+    "previouslyVerified": true
+  },
+  "torrentio-torrents": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
+  },
+  "tsukihime-torrents": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
+  },
+  "archive-video-torrents": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
   }
 }
