@@ -295,5 +295,35 @@
     "status": "available",
     "lang": "multi",
     "previouslyVerified": true
+  },
+  "nyaa": {
+    "status": "available",
+    "lang": "en",
+    "previouslyVerified": true
+  },
+  "nyaa-basic-torrents": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
+  },
+  "nyaa-non-english": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
+  },
+  "nyaa-sukebei": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
+  },
+  "animetosho-torrents": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
+  },
+  "seadex-torrents": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
   }
 }
