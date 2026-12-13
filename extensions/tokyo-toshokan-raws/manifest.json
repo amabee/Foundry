@@ -1,0 +1,18 @@
+{
+  "id": "vestra-tokyo-toshokan-raws",
+  "name": "Tokyo Toshokan (Raws)",
+  "version": "1.0.0",
+  "main": "index.js",
+  "sdkVersion": "1.11.0",
+  "role": "torrent-source",
+  "kinds": [],
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "www.tokyotosho.info"
+  ],
+  "author": "Vestra",
+  "description": "Filter recent releases from Tokyo Toshokan's raws RSS feed. Requires Nova 0.2.23 or later.",
+  "homepage": "https://www.tokyotosho.info"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "vestra-subsplease-torrents",
+  "name": "SubsPlease",
+  "version": "1.0.0",
+  "main": "index.js",
+  "sdkVersion": "1.11.0",
+  "role": "torrent-source",
+  "kinds": [],
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "subsplease.org"
+  ],
+  "author": "Vestra",
+  "description": "Search SubsPlease episode releases and resolutions. Requires Nova 0.2.23 or later.",
+  "homepage": "https://subsplease.org"
+}

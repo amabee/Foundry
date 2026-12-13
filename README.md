@@ -94,6 +94,12 @@ Use `pnpm test:anime:live --live <folder> --sample-media` for an opt-in bounded 
 
 The anime collection requires Nova's SDK 1.7 runtime changes (extension-owned cookie consent, exact-host redirects and timeout cleanup). The published v0.2.7 installer predates those changes. Cookie access is separately reviewed; extensions never receive the browser's cookie jar. Manifest authors use Vestra branding, and standalone payloads retain required license notices.
 
+## Native torrent sources
+
+Install torrent sources from Foundry in Nova 0.2.23 or later, then search from **Downloads**. The [torrent port inventory](torrent-ports.json) maps all 30 community listings to native packages or records the reason a source is pending. Variant listings that use the same search backend share a package.
+
+Tokyo Toshokan searches recent releases from its Anime and Raws RSS feeds. Torrentio searches films and first episodes by title and also accepts IMDb or Kitsu episode IDs. Foundry verifies search results in Nova's sandbox without starting transfers.
+
 ## Publishing a source change
 
 1. Change the extension and bump its manifest version when behavior or permissions change. Run `pnpm build` when a source or shared helper changes.

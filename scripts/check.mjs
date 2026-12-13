@@ -14,6 +14,14 @@ assert.doesNotThrow(() => execFileSync("git", ["merge-base", "--is-ancestor", re
 assert.deepEqual(registry, registryEntries(revision), "Regenerate the registry from a committed source revision.");
 const folders = (await readdir(join(root, "extensions"), { withFileTypes: true })).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
 assert.deepEqual(folders, Object.keys(catalogue).sort());
+const torrentPorts = JSON.parse(await readFile(join(root, "torrent-ports.json"), "utf8"));
+const torrentListings = Object.values(torrentPorts.listings);
+assert.equal(torrentListings.length, 30);
+assert.deepEqual([...new Set(torrentListings.flatMap((item) => item.folder ?? []))].sort(), torrentPorts.bundles);
+for (const item of torrentListings) {
+  if (item.folder) assert.equal(catalogue[item.folder]?.status, "available");
+  else assert.ok(item.reason);
+}
 const ids = new Set();
 let networkCalls = 0;
 for (const folder of folders) {

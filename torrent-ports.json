@@ -1,0 +1,119 @@
+{
+  "snapshot": "https://raw.githubusercontent.com/Bas1874/Seanime-Marketplace/1077bd8802db32493555c4dd1697143c21634fda/Marketplace/Main.json",
+  "bundles": [
+    "acgnx-torrents",
+    "anibt-torrents",
+    "aniliberty-torrents",
+    "anime-garden-torrents",
+    "animetosho-torrents",
+    "anirena-torrents",
+    "archive-video-torrents",
+    "dkb-torrents",
+    "knaben-torrents",
+    "mikan-torrents",
+    "nekobt-torrents",
+    "nyaa",
+    "nyaa-basic-torrents",
+    "nyaa-non-english",
+    "nyaa-sukebei",
+    "piratebay-torrents",
+    "seadex-torrents",
+    "subsplease-torrents",
+    "tokyo-toshokan-raws",
+    "tokyo-toshokan-torrents",
+    "torrentio-torrents",
+    "tsukihime-torrents"
+  ],
+  "listings": {
+    "acg-rip-provider": {
+      "reason": "RSS returns .torrent files without a public infohash. Nova supports canonical magnets and Internet Archive torrent URLs."
+    },
+    "Acgnx": {
+      "folder": "acgnx-torrents"
+    },
+    "anibt": {
+      "folder": "anibt-torrents"
+    },
+    "AniLiberty": {
+      "folder": "aniliberty-torrents"
+    },
+    "Anime-Garden": {
+      "folder": "anime-garden-torrents"
+    },
+    "animetosho": {
+      "folder": "animetosho-torrents"
+    },
+    "animetosho-new": {
+      "folder": "animetosho-torrents"
+    },
+    "anirena": {
+      "folder": "anirena-torrents"
+    },
+    "archive-org": {
+      "folder": "archive-video-torrents"
+    },
+    "basic-nyaa-seanime": {
+      "folder": "nyaa-basic-torrents"
+    },
+    "darkmahou-provider": {
+      "reason": "The public search response returned a placeholder. The community adapter relies on cookies and another origin to resolve results."
+    },
+    "dkb": {
+      "folder": "dkb-torrents"
+    },
+    "ext": {
+      "reason": "The public search endpoint returned HTTP 403."
+    },
+    "knaben": {
+      "folder": "knaben-torrents"
+    },
+    "lst": {
+      "reason": "Search requires a personal API credential. Nova currently has no native per-extension credential store."
+    },
+    "mikan-project": {
+      "folder": "mikan-torrents"
+    },
+    "nekobt": {
+      "folder": "nekobt-torrents"
+    },
+    "nyaa": {
+      "folder": "nyaa"
+    },
+    "nyaa-non-eng": {
+      "folder": "nyaa-non-english"
+    },
+    "nyaa-sukebei": {
+      "folder": "nyaa-sukebei"
+    },
+    "seadex": {
+      "folder": "seadex-torrents"
+    },
+    "SubsPlease-Provider": {
+      "folder": "subsplease-torrents"
+    },
+    "thepiratebay": {
+      "folder": "piratebay-torrents"
+    },
+    "thepiratebayv2": {
+      "folder": "piratebay-torrents"
+    },
+    "Tokyo-Toshokan-Provider": {
+      "folder": "tokyo-toshokan-torrents"
+    },
+    "Tokyo-Toshokan-Raws-Provider": {
+      "folder": "tokyo-toshokan-raws"
+    },
+    "torrentclaw": {
+      "reason": "The public search endpoint returned HTTP 403."
+    },
+    "torrentio": {
+      "folder": "torrentio-torrents"
+    },
+    "torrentiov2": {
+      "folder": "torrentio-torrents"
+    },
+    "tsukihime": {
+      "folder": "tsukihime-torrents"
+    }
+  }
+}

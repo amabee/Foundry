@@ -27,6 +27,7 @@ await build({absWorkingDir:root,entryPoints:["extensions/anilist-forums/src/sour
 
 for (const name of ["anilist-timetable","mangapill","watch-order","animeworld","anime-themes","anime-recommendations","anime-trailers","voice-cast","nasa-plus","anime-reviews"]) await build({absWorkingDir:root,entryPoints:[`extensions/${name}/src/source.js`],outfile:`extensions/${name}/index.js`,bundle:true,format:"esm",platform:"neutral",target:"es2020",legalComments:"inline"});
 
-for (const name of ["nyaa", "nyaa-basic-torrents", "nyaa-non-english", "nyaa-sukebei", "animetosho-torrents", "seadex-torrents"]) {
+const torrentPorts = JSON.parse(await readFile(new URL("../torrent-ports.json", import.meta.url), "utf8"));
+for (const name of torrentPorts.bundles) {
   await build({ absWorkingDir: root, entryPoints: [`extensions/${name}/src/source.js`], outfile: `extensions/${name}/index.js`, bundle: true, format: "esm", platform: "neutral", target: "es2020" });
 }
