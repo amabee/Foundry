@@ -3,6 +3,7 @@ export const categories = {
   anime: "Anime",
   manga: "Manga",
   screen: "Movies & TV",
+  torrent: "Torrents",
 };
 export const languageNames = {
   en: "English",

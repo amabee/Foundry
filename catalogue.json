@@ -285,5 +285,15 @@
   "voice-cast": {
     "status": "available",
     "lang": "en"
+  },
+  "archive-film-torrents": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
+  },
+  "archive-animation-torrents": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
   }
 }

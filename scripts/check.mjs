@@ -23,7 +23,7 @@ for (const folder of folders) {
   assert.ok(!ids.has(manifest.id)); ids.add(manifest.id);
   assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
   assert.match(manifest.sdkVersion, /^1\.\d+\.\d+$/);
-  assert.ok(["stream-source","manga-source","plugin"].includes(manifest.role));
+  assert.ok(["stream-source","manga-source","torrent-source","plugin"].includes(manifest.role));
   assert.equal(manifest.main, "index.js");
   if (manifest.icon?.startsWith("https://raw.githubusercontent.com/amabee/Foundry/main/extensions/")) {
     const icon = new URL(manifest.icon);
@@ -46,7 +46,7 @@ for (const folder of folders) {
     extensionId: manifest.id, log() {},
     async fetch() { networkCalls++; throw Error("Activation must not access the network."); },
   } });
-  for (const method of (manifest.role==="plugin"?["getPanel"]:manifest.role==="manga-source"?["search","searchPage","getChapters","getPages"]:["search", "getEpisodes", "getStreams"])) assert.equal(typeof provider[method], "function", `${manifest.id} lacks ${method}`);
+  for (const method of (manifest.role==="torrent-source"?["searchTorrents"]:manifest.role==="plugin"?["getPanel"]:manifest.role==="manga-source"?["search","searchPage","getChapters","getPages"]:["search", "getEpisodes", "getStreams"])) assert.equal(typeof provider[method], "function", `${manifest.id} lacks ${method}`);
   if (manifest.discovery) assert.equal(typeof provider.browse, "function", `${manifest.id} lacks browse`);
   if (manifest.catalogueSource === "tmdb") assert.equal(typeof provider.matchCatalogue, "function");
 }

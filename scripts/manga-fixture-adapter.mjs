@@ -9,10 +9,11 @@ after(async()=>{for(const runtime of runtimes)await runtime.dispose();});
 export function nativeActivate(name,{host},role="manga-source") {
  let loading;
  const request=async request=>({headers:{},url:request.url,statusText:'Fixture',...await host.fetch(request)});
- const load=()=>loading??=(role==='plugin'?openPluginRuntime(name,process.env.VESTRA_CHECKOUT??resolve('../Vestra'),request):role==='stream-source'?openAnimeRuntime(name,request):openMangaRuntime(name,process.env.VESTRA_CHECKOUT??resolve('../Vestra'),request)).then(runtime=>{runtimes.add(runtime);return runtime;});
- const methods=role==='plugin'?['getPanel','runAction','getPreview']:role==='stream-source'?['search','getEpisodes','getStreams']:['search','searchPage','getChapters','getPages'];
+ const load=()=>loading??=(role==='plugin'||role==='torrent-source'?openPluginRuntime(name,process.env.VESTRA_CHECKOUT??resolve('../Vestra'),request):role==='stream-source'?openAnimeRuntime(name,request):openMangaRuntime(name,process.env.VESTRA_CHECKOUT??resolve('../Vestra'),request)).then(runtime=>{runtimes.add(runtime);return runtime;});
+ const methods=role==='torrent-source'?['searchTorrents']:role==='plugin'?['getPanel','runAction','getPreview']:role==='stream-source'?['search','getEpisodes','getStreams']:['search','searchPage','getChapters','getPages'];
  return Object.fromEntries(methods.map(method=>[method,async(...args)=>{
   const runtime=await load(),value=await runtime.call(method,args);
+  if(role==='torrent-source')return value;
   if(role==='plugin'){(method==='getPreview'?runtime.sdk.pluginPreviewSchema:runtime.sdk.pluginPanelSchema).parse(value);return value;}
   if(role==='stream-source'){
    const schema=method==='search'?runtime.sdk.animeSchema:method==='getEpisodes'?runtime.sdk.episodeSchema:runtime.sdk.streamResultSchema;
