@@ -17,7 +17,7 @@ export async function openPluginRuntime(name,vestraRoot,request) {
     const parsed=sdk.parseManifest(JSON.parse(await readFile(join(root,"extensions",name,"manifest.json"),"utf8")));assert.deepEqual(parsed.errors,[]);const manifest=parsed.manifest;
     const fetch=sdk.createBrokeredFetch({extensionId:manifest.id,granted:manifest.permissions,allowedHosts:manifest.hosts,grantedForVersion:manifest.version,grantedAt:new Date().toISOString()},{request:request??sdk.safeFetch});
     guest=await sdk.createQuickJSRuntime().load({extensionId:manifest.id,source:await readFile(join(root,"extensions",name,"index.js"),"utf8"),bridge:{extensionId:manifest.id,fetch,log(){}}});
-    const methods=await guest.listMethods(AbortSignal.timeout(10000));for(const method of ["getPanel"])assert(methods.includes(method));
+    const methods=await guest.listMethods(AbortSignal.timeout(10000));for(const method of [manifest.role==="torrent-source"?"searchTorrents":"getPanel"])assert(methods.includes(method));
     return {manifest,sdk,dispose,call:(method,args)=>guest.call(method,args,AbortSignal.timeout(20000))};
   }catch(error){await dispose();throw error;}
 }
