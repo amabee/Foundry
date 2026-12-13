@@ -415,5 +415,9 @@
     "status": "available",
     "lang": "multi",
     "previouslyVerified": true
+  },
+  "torrentclaw": {
+    "status": "available",
+    "lang": "multi"
   }
 }
