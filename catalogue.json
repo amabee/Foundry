@@ -424,5 +424,10 @@
     "status": "available",
     "lang": "en",
     "previouslyVerified": true
+  },
+  "anime-streaming-links": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
   }
 }
