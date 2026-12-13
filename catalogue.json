@@ -407,8 +407,8 @@
     "previouslyVerified": true
   },
   "acg-rip-torrents": {
-    "status": "blocked",
+    "status": "available",
     "lang": "multi",
-    "reason": "Needs a Nova release with guarded ACG.RIP torrent-file support."
+    "previouslyVerified": true
   }
 }

@@ -28,7 +28,7 @@
   "listings": {
     "acg-rip-provider": {
       "folder": "acg-rip-torrents",
-      "note": "Search adapter is ready. Publishing waits for Nova torrent-file support."
+      "note": "Adding transfers requires Nova 0.2.24 or later."
     },
     "Acgnx": {
       "folder": "acgnx-torrents"
@@ -70,7 +70,7 @@
       "folder": "knaben-torrents"
     },
     "lst": {
-      "reason": "Nova has a main-process LST integration awaiting release and verification with a member account. Its API key and signed download URLs stay outside Foundry."
+      "reason": "Available directly in Nova 0.2.24 under Settings → Torrents. Live verification requires a member account."
     },
     "mikan-project": {
       "folder": "mikan-torrents"
