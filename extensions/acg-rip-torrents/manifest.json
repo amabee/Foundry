@@ -13,7 +13,7 @@
     "acg.rip"
   ],
   "author": "Vestra",
-  "description": "Search the ACG.RIP anime feed. Adding results requires a Nova build with ACG.RIP torrent-file support.",
+  "description": "Search the ACG.RIP anime feed. Adding results requires Nova 0.2.24 or later.",
   "homepage": "https://acg.rip",
   "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/acg-rip-torrents/icon.png"
 }
