@@ -25,7 +25,7 @@ await build({absWorkingDir:root,entryPoints:["extensions/anime-news/src/source.j
 
 await build({absWorkingDir:root,entryPoints:["extensions/anilist-forums/src/source.js"],outfile:"extensions/anilist-forums/index.js",bundle:true,format:"esm",platform:"neutral",target:"es2020",legalComments:"inline"});
 
-for (const name of ["anilist-timetable","mangapill","watch-order","animeworld","anime-themes","anime-recommendations","anime-trailers","voice-cast","anime-staff-credits","anime-streaming-links","nasa-plus","anime-reviews"]) await build({absWorkingDir:root,entryPoints:[`extensions/${name}/src/source.js`],outfile:`extensions/${name}/index.js`,bundle:true,format:"esm",platform:"neutral",target:"es2020",legalComments:"inline"});
+for (const name of ["anilist-timetable","mangapill","watch-order","animeworld","anime-themes","anime-recommendations","anime-trailers","voice-cast","anime-staff-credits","anime-streaming-links","anime-stats","nasa-plus","anime-reviews"]) await build({absWorkingDir:root,entryPoints:[`extensions/${name}/src/source.js`],outfile:`extensions/${name}/index.js`,bundle:true,format:"esm",platform:"neutral",target:"es2020",legalComments:"inline"});
 
 const torrentPorts = JSON.parse(await readFile(new URL("../torrent-ports.json", import.meta.url), "utf8"));
 for (const name of torrentPorts.bundles) {
