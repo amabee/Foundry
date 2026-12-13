@@ -108,7 +108,9 @@
       "folder": "tokyo-toshokan-raws"
     },
     "torrentclaw": {
-      "reason": "TorrentClaw documents a free per-user API key for scripted access. Unauthenticated API search returned HTTP 403; Nova needs a credential-backed integration."
+      "folder": "torrentclaw",
+      "novaManaged": true,
+      "note": "Nova performs authenticated search with a free per-user API key. Requires a Nova build with TorrentClaw in Settings. Authenticated live verification is pending."
     },
     "torrentio": {
       "folder": "torrentio-torrents"

@@ -17,7 +17,7 @@ assert.deepEqual(folders, Object.keys(catalogue).sort());
 const torrentPorts = JSON.parse(await readFile(join(root, "torrent-ports.json"), "utf8"));
 const torrentListings = Object.values(torrentPorts.listings);
 assert.equal(torrentListings.length, 30);
-assert.deepEqual([...new Set(torrentListings.flatMap((item) => item.folder ?? []))].sort(), torrentPorts.bundles);
+assert.deepEqual([...new Set(torrentListings.flatMap((item) => item.folder && !item.novaManaged ? [item.folder] : []))].sort(), torrentPorts.bundles);
 for (const item of torrentListings) {
   if (item.folder) assert.ok(["available", "blocked", "experimental"].includes(catalogue[item.folder]?.status));
   else assert.ok(item.reason);

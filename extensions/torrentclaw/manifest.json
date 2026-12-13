@@ -1,0 +1,15 @@
+{
+  "id": "vestra-torrentclaw",
+  "name": "TorrentClaw",
+  "version": "1.0.0",
+  "main": "index.js",
+  "sdkVersion": "1.11.0",
+  "role": "torrent-source",
+  "kinds": [],
+  "permissions": ["network"],
+  "hosts": ["torrentclaw.com"],
+  "author": "Vestra",
+  "description": "Search TorrentClaw’s animation catalogue with your own free API key. Requires a Nova build with TorrentClaw under Settings → Torrents.",
+  "homepage": "https://torrentclaw.com",
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/torrentclaw/icon.png"
+}
