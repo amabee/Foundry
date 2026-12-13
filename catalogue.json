@@ -15,6 +15,11 @@
     "status": "available",
     "previouslyVerified": true
   },
+  "nasa-plus": {
+    "status": "available",
+    "previouslyVerified": true,
+    "lang": "en"
+  },
   "vixsrc": {
     "status": "available"
   },
