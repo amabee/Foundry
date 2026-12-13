@@ -1,0 +1,28 @@
+{
+  "id": "vestra-anime-staff-credits",
+  "name": "Staff Credits",
+  "version": "1.0.0",
+  "sdkVersion": "1.10.0",
+  "main": "index.js",
+  "role": "plugin",
+  "kinds": [],
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "graphql.anilist.co"
+  ],
+  "author": "Vestra contributors",
+  "homepage": "https://anilist.co",
+  "description": "See production staff and their roles from Anime tools on the selected AniList title.",
+  "plugin": {
+    "panels": [
+      {
+        "id": "staff",
+        "title": "Staff credits",
+        "context": "anilist-anime"
+      }
+    ]
+  },
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/anime-staff-credits/icon.png"
+}

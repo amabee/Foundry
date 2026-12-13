@@ -63,6 +63,14 @@
       "status": "verified",
       "reference": "https://docs.anilist.co/guide/graphql/connections",
       "notes": "Public Japanese and English cast lookup via AniList character edges."
+    },
+    {
+      "folder": "anime-staff-credits",
+      "name": "Staff Credits",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://docs.anilist.co/reference/object/staffedge",
+      "notes": "Read-only AniList production roles in an anime detail panel."
     }
   ],
   "followUps": [
