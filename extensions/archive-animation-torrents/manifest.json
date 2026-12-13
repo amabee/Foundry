@@ -1,7 +1,7 @@
 {
   "id": "vestra-archive-animation-torrents",
   "name": "Archive Animation Torrents",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "index.js",
   "sdkVersion": "1.11.0",
   "role": "torrent-source",
@@ -14,5 +14,6 @@
   ],
   "author": "Vestra",
   "description": "Search the Internet Archive Animation and Cartoons collection for titles with Archive BitTorrent downloads. Requires Nova with native torrent source support and qBittorrent for transfers.",
-  "homepage": "https://archive.org/details/animationandcartoons"
+  "homepage": "https://archive.org/details/animationandcartoons",
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/archive-animation-torrents/icon.png"
 }

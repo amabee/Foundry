@@ -3,6 +3,7 @@ import {
   readFeed,
   torrentRows,
 } from "../../nyaa/src/torrent-feed.js";
+import { magnetHash } from "../../nyaa/src/community-torrents.js";
 
 export function activate({ host }) {
   return {
@@ -20,8 +21,8 @@ export function activate({ host }) {
       return torrentRows(
         rows.slice(0, 100).map((row) => ({
           name: row?.title || row?.torrent_name,
-          hash: row?.info_hash,
-          seeds: row?.seeders,
+          hash: /^[a-f0-9]{40}$/i.test(row?.info_hash) ? row.info_hash : magnetHash(row?.magnet_uri),
+          seeds: /^\d+$/.test(row?.seeders) ? Number(row.seeders) : null,
         })),
       );
     },

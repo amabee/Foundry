@@ -45,6 +45,11 @@ test("default browsing hides adult sources and keeps honest experimental status"
     false,
   );
 });
+test("every published torrent source has downloadable artwork", () => {
+  const torrents = data.entries.filter((entry) => entry.category === "torrent");
+  assert.ok(torrents.length > 0);
+  for (const entry of torrents) assert.match(entry.icon ?? "", /^\.\/assets\//, entry.id);
+});
 test("filters combine without limiting catalogue results", () => {
   const s = { ...readState(""), category: "manga", q: "Manga", lang: "en" };
   const rows = filterEntries(data.entries, s);

@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "index.js",
   "kinds": [],
   "permissions": [
@@ -45,5 +45,6 @@
       }
     ],
     "events": []
-  }
+  },
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/anilist-timetable/icon.svg"
 }

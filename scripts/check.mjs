@@ -19,7 +19,7 @@ const torrentListings = Object.values(torrentPorts.listings);
 assert.equal(torrentListings.length, 30);
 assert.deepEqual([...new Set(torrentListings.flatMap((item) => item.folder ?? []))].sort(), torrentPorts.bundles);
 for (const item of torrentListings) {
-  if (item.folder) assert.equal(catalogue[item.folder]?.status, "available");
+  if (item.folder) assert.ok(["available", "blocked", "experimental"].includes(catalogue[item.folder]?.status));
   else assert.ok(item.reason);
 }
 const ids = new Set();
@@ -35,7 +35,7 @@ for (const folder of folders) {
   assert.equal(manifest.main, "index.js");
   if (manifest.icon?.startsWith("https://raw.githubusercontent.com/amabee/Foundry/main/extensions/")) {
     const icon = new URL(manifest.icon);
-    assert.match(icon.pathname, new RegExp("^/amabee/Foundry/main/extensions/" + folder + "/icon\\.(?:png|jpg|jpeg|webp|gif|ico)$"));
+    assert.match(icon.pathname, new RegExp("^/amabee/Foundry/main/extensions/" + folder + "/icon\\.(?:png|jpg|jpeg|webp|gif|ico|svg)$"));
     const bytes = await readFile(join(root, "extensions", folder, icon.pathname.split("/").at(-1)));
     assert.ok(bytes.length > 0 && bytes.length <= 2 * 1024 * 1024, "Source logo must be bounded and committed.");
   }

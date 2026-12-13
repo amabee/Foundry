@@ -1,7 +1,7 @@
 {
   "id": "vestra-anime-trailers",
   "name": "Anime Trailers",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "sdkVersion": "1.10.0",
   "main": "index.js",
   "role": "plugin",
@@ -23,5 +23,6 @@
         "context": "anilist-anime"
       }
     ]
-  }
+  },
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/anime-trailers/icon.png"
 }

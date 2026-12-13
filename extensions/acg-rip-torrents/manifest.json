@@ -1,0 +1,19 @@
+{
+  "id": "vestra-acg-rip-torrents",
+  "name": "ACG.RIP",
+  "version": "1.0.0",
+  "main": "index.js",
+  "sdkVersion": "1.11.0",
+  "role": "torrent-source",
+  "kinds": [],
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "acg.rip"
+  ],
+  "author": "Vestra",
+  "description": "Search the ACG.RIP anime feed. Adding results requires a Nova build with ACG.RIP torrent-file support.",
+  "homepage": "https://acg.rip",
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/acg-rip-torrents/icon.png"
+}

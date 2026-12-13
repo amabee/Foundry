@@ -1,7 +1,7 @@
 {
   "id": "vestra-acgnx-torrents",
   "name": "ACGNX",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "index.js",
   "sdkVersion": "1.11.0",
   "role": "torrent-source",
@@ -14,5 +14,6 @@
   ],
   "author": "Vestra",
   "description": "Search ACGNX's anime RSS results. Requires Nova 0.2.23 or later.",
-  "homepage": "https://share.acgnx.se"
+  "homepage": "https://share.acgnx.se",
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/acgnx-torrents/icon.png"
 }
