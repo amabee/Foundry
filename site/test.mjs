@@ -59,7 +59,10 @@ test("filters combine without limiting catalogue results", () => {
     filterEntries(data.entries, { ...s, q: "no-such-source-123" }).length,
     0,
   );
-  assert.equal(filterEntries(data.entries, { ...s, tab: "plugins" }).length, 0);
+  assert.deepEqual(
+    filterEntries(data.entries, { ...s, tab: "plugins" }).map((entry) => entry.id),
+    ["vestra-manga-credits"],
+  );
 });
 test("URL state round trips disabled experimental and adult opt-in", () => {
   const state = {
