@@ -465,6 +465,11 @@
     "lang": "en",
     "previouslyVerified": true
   },
+  "manga-publication": {
+    "status": "available",
+    "lang": "en",
+    "previouslyVerified": true
+  },
   "manga-tags": {
     "status": "available",
     "lang": "en",
