@@ -167,6 +167,14 @@
       "status": "verified",
       "reference": "https://docs.anilist.co/reference/object/media",
       "notes": "Displays AniList score and popularity ranks with the matching format and time period."
+    },
+    {
+      "folder": "manga-database-links",
+      "name": "Manga Database Links",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://docs.anilist.co/reference/object/mediaexternallink",
+      "notes": "Links exact AniList and MyAnimeList IDs and displays supported publisher catalogue links reported by AniList."
     }
   ],
   "followUps": [

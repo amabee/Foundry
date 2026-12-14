@@ -1,0 +1,20 @@
+{
+  "id": "vestra-manga-database-links",
+  "name": "Manga Database Links",
+  "version": "1.0.0",
+  "sdkVersion": "1.12.0",
+  "main": "index.js",
+  "role": "plugin",
+  "kinds": [],
+  "permissions": ["network"],
+  "hosts": ["graphql.anilist.co"],
+  "author": "Vestra contributors",
+  "homepage": "https://anilist.co",
+  "description": "Open corresponding manga entries on AniList and MyAnimeList, plus supported publisher catalogue pages listed by AniList.",
+  "plugin": {
+    "panels": [
+      { "id": "databases", "title": "Database links", "context": "anilist-manga" }
+    ]
+  },
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/manga-database-links/icon.svg"
+}
