@@ -1,0 +1,28 @@
+{
+  "id": "vestra-manga-relations",
+  "name": "Manga Relations",
+  "version": "1.0.0",
+  "sdkVersion": "1.12.0",
+  "main": "index.js",
+  "role": "plugin",
+  "kinds": [],
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "graphql.anilist.co"
+  ],
+  "author": "Vestra contributors",
+  "homepage": "https://anilist.co",
+  "description": "Find related manga, novels, and anime adaptations on AniList. Requires Nova with Manga Tools.",
+  "plugin": {
+    "panels": [
+      {
+        "id": "relations",
+        "title": "Manga relations",
+        "context": "anilist-manga"
+      }
+    ]
+  },
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/manga-relations/icon.png"
+}

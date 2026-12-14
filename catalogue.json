@@ -449,5 +449,10 @@
     "status": "available",
     "lang": "en",
     "previouslyVerified": true
+  },
+  "manga-relations": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
   }
 }
