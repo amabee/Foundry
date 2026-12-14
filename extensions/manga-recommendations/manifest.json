@@ -1,0 +1,28 @@
+{
+  "id": "vestra-manga-recommendations",
+  "name": "Manga Recommendations",
+  "version": "1.0.0",
+  "sdkVersion": "1.12.0",
+  "main": "index.js",
+  "role": "plugin",
+  "kinds": [],
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "graphql.anilist.co"
+  ],
+  "author": "Vestra contributors",
+  "homepage": "https://anilist.co",
+  "description": "See publicly recommended manga based on the selected AniList title. Requires Nova with Manga Tools.",
+  "plugin": {
+    "panels": [
+      {
+        "id": "similar",
+        "title": "Similar manga",
+        "context": "anilist-manga"
+      }
+    ]
+  },
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/manga-recommendations/icon.png"
+}

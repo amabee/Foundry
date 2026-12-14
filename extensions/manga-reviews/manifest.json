@@ -1,0 +1,28 @@
+{
+  "id": "vestra-manga-reviews",
+  "name": "Manga Reviews",
+  "version": "1.0.0",
+  "main": "index.js",
+  "sdkVersion": "1.12.0",
+  "role": "plugin",
+  "kinds": [],
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "graphql.anilist.co"
+  ],
+  "author": "Vestra contributors",
+  "description": "Browse public AniList review summaries for the selected manga. Requires Nova with Manga Tools.",
+  "homepage": "https://anilist.co/reviews",
+  "plugin": {
+    "panels": [
+      {
+        "id": "title",
+        "title": "Manga reviews",
+        "context": "anilist-manga"
+      }
+    ]
+  },
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/manga-reviews/icon.png"
+}

@@ -454,5 +454,15 @@
     "status": "available",
     "lang": "multi",
     "previouslyVerified": true
+  },
+  "manga-recommendations": {
+    "status": "available",
+    "lang": "en",
+    "previouslyVerified": true
+  },
+  "manga-reviews": {
+    "status": "available",
+    "lang": "en",
+    "previouslyVerified": true
   }
 }
