@@ -61,7 +61,7 @@ test("filters combine without limiting catalogue results", () => {
   );
   assert.deepEqual(
     filterEntries(data.entries, { ...s, tab: "plugins" }).map((entry) => entry.id),
-    ["vestra-manga-credits", "vestra-manga-reading-links", "vestra-manga-recommendations", "vestra-manga-relations", "vestra-manga-reviews", "vestra-manga-stats"],
+    ["vestra-manga-characters","vestra-manga-credits", "vestra-manga-reading-links", "vestra-manga-recommendations", "vestra-manga-relations", "vestra-manga-reviews", "vestra-manga-stats"],
   );
 });
 test("URL state round trips disabled experimental and adult opt-in", () => {
@@ -84,4 +84,4 @@ test("install links never accept executable or insecure URLs", () => {
   for (const e of data.entries) assert.ok(safeUrl(e.manifestURI));
 });
 
-test("plugin browsing ignores source-only category and language filters",()=>{const rows=filterEntries(data.entries,{...readState(""),tab:"plugins",category:"manga",lang:"fr"});assert.deepEqual(rows.map(e=>e.id),["vestra-anilist-forums","vestra-anilist-timetable","vestra-anime-news","vestra-anime-recommendations","vestra-anime-reviews","vestra-anime-stats","vestra-anime-trailers","vestra-anime-themes","vestra-manga-credits","vestra-manga-reading-links","vestra-manga-recommendations","vestra-manga-relations","vestra-manga-reviews","vestra-manga-stats","vestra-anime-staff-credits","vestra-anime-streaming-links","vestra-voice-cast","vestra-watch-order"]);assert.equal(rows.find(e=>e.id==="vestra-anime-news").sdkVersion,"1.9.0");assert.equal(rows.find(e=>e.id==="vestra-anilist-forums").sdkVersion,"1.8.0");});
+test("plugin browsing ignores source-only category and language filters",()=>{const rows=filterEntries(data.entries,{...readState(""),tab:"plugins",category:"manga",lang:"fr"});assert.deepEqual(rows.map(e=>e.id),["vestra-anilist-forums","vestra-anilist-timetable","vestra-anime-news","vestra-anime-recommendations","vestra-anime-reviews","vestra-anime-stats","vestra-anime-trailers","vestra-anime-themes","vestra-manga-characters","vestra-manga-credits","vestra-manga-reading-links","vestra-manga-recommendations","vestra-manga-relations","vestra-manga-reviews","vestra-manga-stats","vestra-anime-staff-credits","vestra-anime-streaming-links","vestra-voice-cast","vestra-watch-order"]);assert.equal(rows.find(e=>e.id==="vestra-anime-news").sdkVersion,"1.9.0");assert.equal(rows.find(e=>e.id==="vestra-anilist-forums").sdkVersion,"1.8.0");});
