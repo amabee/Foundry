@@ -119,6 +119,22 @@
       "status": "verified",
       "reference": "https://docs.anilist.co/reference/object/mediaedge",
       "notes": "Lists direct AniList relations for the selected manga and links to the related entries."
+    },
+    {
+      "folder": "manga-recommendations",
+      "name": "Manga Recommendations",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://docs.anilist.co/reference/object/recommendation",
+      "notes": "See publicly recommended manga based on the selected AniList title."
+    },
+    {
+      "folder": "manga-reviews",
+      "name": "Manga Reviews",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://docs.anilist.co/reference/object/review",
+      "notes": "Browse public AniList review summaries for the selected manga."
     }
   ],
   "followUps": [
