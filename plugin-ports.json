@@ -151,6 +151,14 @@
       "status": "verified",
       "reference": "https://docs.anilist.co/reference/object/mediatag",
       "notes": "Shows genres and ranks theme tags by relevance. Spoiler-marked tags appear only in the explicitly selected Spoiler tags panel."
+    },
+    {
+      "folder": "manga-publication",
+      "name": "Manga Publication",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://docs.anilist.co/reference/object/media",
+      "notes": "Reports AniList publication metadata and alternate titles without guessing missing dates or counts."
     }
   ],
   "followUps": [
