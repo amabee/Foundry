@@ -444,5 +444,10 @@
     "status": "available",
     "lang": "multi",
     "previouslyVerified": true
+  },
+  "manga-stats": {
+    "status": "available",
+    "lang": "en",
+    "previouslyVerified": true
   }
 }

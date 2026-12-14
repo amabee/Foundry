@@ -103,6 +103,14 @@
       "status": "verified",
       "reference": "https://docs.anilist.co/reference/object/mediaexternallink",
       "notes": "Public reading-platform links for the selected manga with language labels when supplied."
+    },
+    {
+      "folder": "manga-stats",
+      "name": "Manga Stats",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://docs.anilist.co/reference/object/media",
+      "notes": "Read-only public score and reading status breakdowns for the selected AniList manga."
     }
   ],
   "followUps": [
