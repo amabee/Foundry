@@ -159,6 +159,14 @@
       "status": "verified",
       "reference": "https://docs.anilist.co/reference/object/media",
       "notes": "Reports AniList publication metadata and alternate titles without guessing missing dates or counts."
+    },
+    {
+      "folder": "manga-rankings",
+      "name": "Manga Rankings",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://docs.anilist.co/reference/object/media",
+      "notes": "Displays AniList score and popularity ranks with the matching format and time period."
     }
   ],
   "followUps": [
