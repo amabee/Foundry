@@ -87,6 +87,14 @@
       "status": "verified",
       "reference": "https://docs.anilist.co/reference/object/media",
       "notes": "Read-only aggregate ratings and watch statuses for the selected AniList anime."
+    },
+    {
+      "folder": "manga-credits",
+      "name": "Manga Credits",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://docs.anilist.co/reference/object/staffedge",
+      "notes": "Public AniList manga staff roles, including author and artist credits when listed. Requires Nova Manga Tools."
     }
   ],
   "followUps": [

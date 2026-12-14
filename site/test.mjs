@@ -59,7 +59,10 @@ test("filters combine without limiting catalogue results", () => {
     filterEntries(data.entries, { ...s, q: "no-such-source-123" }).length,
     0,
   );
-  assert.equal(filterEntries(data.entries, { ...s, tab: "plugins" }).length, 0);
+  assert.deepEqual(
+    filterEntries(data.entries, { ...s, tab: "plugins" }).map((entry) => entry.id),
+    ["vestra-manga-credits"],
+  );
 });
 test("URL state round trips disabled experimental and adult opt-in", () => {
   const state = {
@@ -81,4 +84,4 @@ test("install links never accept executable or insecure URLs", () => {
   for (const e of data.entries) assert.ok(safeUrl(e.manifestURI));
 });
 
-test("plugin browsing ignores source-only category and language filters",()=>{const rows=filterEntries(data.entries,{...readState(""),tab:"plugins",category:"manga",lang:"fr"});assert.deepEqual(rows.map(e=>e.id),["vestra-anilist-forums","vestra-anilist-timetable","vestra-anime-news","vestra-anime-recommendations","vestra-anime-reviews","vestra-anime-stats","vestra-anime-trailers","vestra-anime-themes","vestra-anime-staff-credits","vestra-anime-streaming-links","vestra-voice-cast","vestra-watch-order"]);assert.equal(rows.find(e=>e.id==="vestra-anime-news").sdkVersion,"1.9.0");assert.equal(rows.find(e=>e.id==="vestra-anilist-forums").sdkVersion,"1.8.0");});
+test("plugin browsing ignores source-only category and language filters",()=>{const rows=filterEntries(data.entries,{...readState(""),tab:"plugins",category:"manga",lang:"fr"});assert.deepEqual(rows.map(e=>e.id),["vestra-anilist-forums","vestra-anilist-timetable","vestra-anime-news","vestra-anime-recommendations","vestra-anime-reviews","vestra-anime-stats","vestra-anime-trailers","vestra-anime-themes","vestra-manga-credits","vestra-anime-staff-credits","vestra-anime-streaming-links","vestra-voice-cast","vestra-watch-order"]);assert.equal(rows.find(e=>e.id==="vestra-anime-news").sdkVersion,"1.9.0");assert.equal(rows.find(e=>e.id==="vestra-anilist-forums").sdkVersion,"1.8.0");});
