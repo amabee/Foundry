@@ -439,5 +439,10 @@
     "status": "available",
     "lang": "en",
     "previouslyVerified": true
+  },
+  "manga-reading-links": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
   }
 }
