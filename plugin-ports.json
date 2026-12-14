@@ -135,6 +135,14 @@
       "status": "verified",
       "reference": "https://docs.anilist.co/reference/object/review",
       "notes": "Browse public AniList review summaries for the selected manga."
+    },
+    {
+      "folder": "manga-characters",
+      "name": "Manga Characters",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://docs.anilist.co/reference/object/characteredge",
+      "notes": "Browse up to 25 characters for the selected manga with AniList profile links and cast roles."
     }
   ],
   "followUps": [

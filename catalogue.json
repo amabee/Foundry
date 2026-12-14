@@ -460,6 +460,11 @@
     "lang": "en",
     "previouslyVerified": true
   },
+  "manga-characters": {
+    "status": "available",
+    "lang": "en",
+    "previouslyVerified": true
+  },
   "manga-reviews": {
     "status": "available",
     "lang": "en",
