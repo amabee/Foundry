@@ -1,0 +1,20 @@
+{
+  "id": "vestra-manga-rankings",
+  "name": "Manga Rankings",
+  "version": "1.0.0",
+  "sdkVersion": "1.12.0",
+  "main": "index.js",
+  "role": "plugin",
+  "kinds": [],
+  "permissions": ["network"],
+  "hosts": ["graphql.anilist.co"],
+  "author": "Vestra contributors",
+  "homepage": "https://anilist.co",
+  "description": "See where the selected manga ranks by score and popularity on AniList.",
+  "plugin": {
+    "panels": [
+      { "id": "rankings", "title": "Rankings", "context": "anilist-manga" }
+    ]
+  },
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/manga-rankings/icon.svg"
+}
