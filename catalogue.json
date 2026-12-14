@@ -435,6 +435,11 @@
     "lang": "en",
     "previouslyVerified": true
   },
+  "manga-database-links": {
+    "status": "available",
+    "lang": "multi",
+    "previouslyVerified": true
+  },
   "manga-credits": {
     "status": "available",
     "lang": "en",
