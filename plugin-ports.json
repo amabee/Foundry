@@ -95,6 +95,14 @@
       "status": "verified",
       "reference": "https://docs.anilist.co/reference/object/staffedge",
       "notes": "Public AniList manga staff roles, including author and artist credits when listed. Requires Nova Manga Tools."
+    },
+    {
+      "folder": "manga-reading-links",
+      "name": "Manga Reading Links",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://docs.anilist.co/reference/object/mediaexternallink",
+      "notes": "Public reading-platform links for the selected manga with language labels when supplied."
     }
   ],
   "followUps": [
