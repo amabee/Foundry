@@ -143,6 +143,14 @@
       "status": "verified",
       "reference": "https://docs.anilist.co/reference/object/characteredge",
       "notes": "Browse up to 25 characters for the selected manga with AniList profile links and cast roles."
+    },
+    {
+      "folder": "manga-tags",
+      "name": "Manga Tags",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://docs.anilist.co/reference/object/mediatag",
+      "notes": "Shows genres and ranks theme tags by relevance. Spoiler-marked tags appear only in the explicitly selected Spoiler tags panel."
     }
   ],
   "followUps": [

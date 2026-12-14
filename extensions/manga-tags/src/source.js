@@ -1,0 +1,80 @@
+const query = `query MangaTags($id: Int!) {
+  Media(id: $id, type: MANGA) {
+    id
+    genres
+    tags { id name category rank isGeneralSpoiler isMediaSpoiler }
+  }
+}`;
+
+const text = (value, limit) =>
+  typeof value === "string" ? value.trim().slice(0, limit) : "";
+
+export function activate({ host }) {
+  return {
+    async getPanel(panel, context) {
+      if (panel !== "tags" && panel !== "spoilers")
+        throw Error("Unknown Manga Tags panel.");
+      const spoilers = panel === "spoilers";
+      const title = spoilers ? "Spoiler tags" : "Genres & tags";
+      const emptyMessage = spoilers
+        ? "AniList has no spoiler tags listed for this manga."
+        : "AniList has no genres or non-spoiler tags listed for this manga.";
+      const id = context?.mangaId;
+      if (id === undefined) {
+        return { title, items: [], emptyMessage: "Open an AniList manga to use this tool." };
+      }
+      if (!Number.isInteger(id) || id < 1 || id > 2147483647)
+        throw Error("Invalid AniList manga ID.");
+
+      const response = await host.fetch({
+        url: "https://graphql.anilist.co/",
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ query, variables: { id } }),
+      });
+      if (response.status === 404)
+        return { title, items: [], emptyMessage: "AniList could not find this manga." };
+      if (response.status === 429) throw Error("AniList is rate limiting requests. Try again shortly.");
+      if (response.status !== 200) throw Error("AniList returned HTTP " + response.status + ".");
+      if (typeof response.body !== "string" || response.body.length > 128 * 1024)
+        throw Error("AniList returned an invalid tag response.");
+      const payload = JSON.parse(response.body);
+      const media = payload?.data?.Media;
+      if (payload?.errors?.length || media?.id !== id ||
+          !Array.isArray(media.genres) || !Array.isArray(media.tags))
+        throw Error("AniList could not load the manga tags.");
+
+      const genres = [...new Set(media.genres.map((genre) => text(genre, 60)).filter(Boolean))];
+      const items = !spoilers && genres.length
+        ? [{ id: "genres", title: "Genres", description: genres.join(" · ").slice(0, 2000) }]
+        : [];
+      const tags = new Map();
+      for (const tag of media.tags) {
+        if (!Number.isSafeInteger(tag?.id) || tag.id < 1) continue;
+        const name = text(tag.name, 120);
+        if (!name) continue;
+        const hidden = tag.isGeneralSpoiler !== false || tag.isMediaSpoiler !== false;
+        const previous = tags.get(tag.id);
+        if (previous) {
+          previous.hidden ||= hidden;
+          continue;
+        }
+        const rank = Number.isInteger(tag.rank) && tag.rank >= 0 && tag.rank <= 100
+          ? tag.rank
+          : null;
+        tags.set(tag.id, { name, category: text(tag.category, 60), rank, hidden });
+      }
+      for (const [tagId, tag] of [...tags].sort(([, a], [, b]) => (b.rank ?? -1) - (a.rank ?? -1))) {
+        if (tag.hidden !== spoilers) continue;
+        if (items.length === 100) break;
+        items.push({
+          id: "tag-" + tagId,
+          title: tag.name,
+          description: tag.category,
+          ...(tag.rank !== null ? { badge: tag.rank + "% relevance" } : {}),
+        });
+      }
+      return { title, items, emptyMessage };
+    },
+  };
+}
