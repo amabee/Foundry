@@ -111,6 +111,14 @@
       "status": "verified",
       "reference": "https://docs.anilist.co/reference/object/media",
       "notes": "Read-only public score and reading status breakdowns for the selected AniList manga."
+    },
+    {
+      "folder": "manga-relations",
+      "name": "Manga Relations",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://docs.anilist.co/reference/object/mediaedge",
+      "notes": "Lists direct AniList relations for the selected manga and links to the related entries."
     }
   ],
   "followUps": [
