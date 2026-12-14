@@ -1,0 +1,21 @@
+{
+  "id": "vestra-manga-tags",
+  "name": "Manga Tags",
+  "version": "1.0.0",
+  "sdkVersion": "1.12.0",
+  "main": "index.js",
+  "role": "plugin",
+  "kinds": [],
+  "permissions": ["network"],
+  "hosts": ["graphql.anilist.co"],
+  "author": "Vestra contributors",
+  "homepage": "https://anilist.co",
+  "description": "Browse genres and themes for the selected manga. Open Spoiler tags separately to reveal tags that may give away the story.",
+  "plugin": {
+    "panels": [
+      { "id": "tags", "title": "Genres & tags", "context": "anilist-manga" },
+      { "id": "spoilers", "title": "Spoiler tags", "context": "anilist-manga" }
+    ]
+  },
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/manga-tags/icon.svg"
+}
