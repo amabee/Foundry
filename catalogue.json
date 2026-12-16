@@ -435,6 +435,11 @@
     "lang": "en",
     "previouslyVerified": true
   },
+  "anime-airing": {
+    "status": "available",
+    "previouslyVerified": true,
+    "lang": "en"
+  },
   "anime-studios": {
     "status": "available",
     "previouslyVerified": true,

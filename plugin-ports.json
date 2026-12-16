@@ -169,6 +169,14 @@
       "notes": "Displays AniList score and popularity ranks with the matching format and time period."
     },
     {
+      "folder": "anime-airing",
+      "name": "Anime Airing",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://docs.anilist.co/reference/object/airingschedule",
+      "notes": "Shows announced future episodes for the selected anime, with explicit UTC times."
+    },
+    {
       "folder": "anime-studios",
       "name": "Anime Studios",
       "mode": "independent-native-feature",
