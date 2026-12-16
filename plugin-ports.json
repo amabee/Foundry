@@ -169,6 +169,14 @@
       "notes": "Displays AniList score and popularity ranks with the matching format and time period."
     },
     {
+      "folder": "anime-tags",
+      "name": "Anime Tags",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://docs.anilist.co/reference/object/mediatag",
+      "notes": "Shows genres and ranked tags, with spoiler and unclassified tags only in the separate spoiler panel."
+    },
+    {
       "folder": "anime-database-links",
       "name": "Anime Database Links",
       "mode": "independent-native-feature",
