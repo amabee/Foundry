@@ -61,7 +61,7 @@ test("filters combine without limiting catalogue results", () => {
   );
   assert.deepEqual(
     filterEntries(data.entries, { ...s, tab: "plugins" }).map((entry) => entry.id),
-    ["vestra-manga-characters","vestra-manga-credits","vestra-manga-database-links", "vestra-manga-publication","vestra-manga-rankings","vestra-manga-reading-links", "vestra-manga-recommendations", "vestra-manga-relations", "vestra-manga-reviews", "vestra-manga-stats", "vestra-manga-tags"],
+    ["vestra-anime-source-material","vestra-manga-characters","vestra-manga-credits","vestra-manga-database-links", "vestra-manga-publication","vestra-manga-rankings","vestra-manga-reading-links", "vestra-manga-recommendations", "vestra-manga-relations", "vestra-manga-reviews", "vestra-manga-stats", "vestra-manga-tags"],
   );
 });
 test("URL state round trips disabled experimental and adult opt-in", () => {
