@@ -435,6 +435,11 @@
     "lang": "en",
     "previouslyVerified": true
   },
+  "anime-studios": {
+    "status": "available",
+    "previouslyVerified": true,
+    "lang": "en"
+  },
   "manga-database-links": {
     "status": "available",
     "lang": "multi",

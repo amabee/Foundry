@@ -59,7 +59,8 @@
       "folder": "nyaa-basic-torrents"
     },
     "darkmahou-provider": {
-      "reason": "The new darkmahou.cc site has a public catalogue and RSS, but sample releases use an interactive external download page. No direct public torrent feed was verified."
+      "status": "dropped",
+      "reason": "No direct public torrent feed was verified. This listing is closed."
     },
     "dkb": {
       "folder": "dkb-torrents"

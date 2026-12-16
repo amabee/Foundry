@@ -1,0 +1,20 @@
+{
+  "id": "vestra-anime-studios",
+  "name": "Anime Studios",
+  "version": "1.0.0",
+  "sdkVersion": "1.10.0",
+  "main": "index.js",
+  "role": "plugin",
+  "kinds": [],
+  "permissions": ["network"],
+  "hosts": ["graphql.anilist.co"],
+  "author": "Vestra contributors",
+  "homepage": "https://anilist.co",
+  "description": "See the animation studios and production companies credited on the selected anime.",
+  "plugin": {
+    "panels": [
+      { "id": "studios", "title": "Studios & production", "context": "anilist-anime" }
+    ]
+  },
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/anime-studios/icon.svg"
+}

@@ -96,7 +96,7 @@ The anime collection requires Nova's SDK 1.7 runtime changes (extension-owned co
 
 ## Native torrent sources
 
-Install torrent sources from Foundry in Nova 0.2.23 or later, then search from **Downloads**. The [torrent port inventory](torrent-ports.json) maps all 30 community listings to native packages or records the reason a source is pending. Variant listings that use the same search backend share a package.
+Install torrent sources from Foundry in Nova 0.2.23 or later, then search from **Downloads**. The [torrent port inventory](torrent-ports.json) maps all 30 community listings to native packages or records why a listing is pending or dropped. DarkMahou was dropped after no direct public torrent feed could be verified. Variant listings that use the same search backend share a package.
 
 Tokyo Toshokan searches recent releases from its Anime and Raws RSS feeds. Torrentio searches films and first episodes by title and also accepts IMDb or Kitsu episode IDs. Foundry verifies search results in Nova's sandbox without starting transfers.
 
