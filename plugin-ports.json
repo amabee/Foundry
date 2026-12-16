@@ -169,6 +169,14 @@
       "notes": "Displays AniList score and popularity ranks with the matching format and time period."
     },
     {
+      "folder": "anime-studios",
+      "name": "Anime Studios",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://docs.anilist.co/reference/object/studioedge",
+      "notes": "Shows lead animation studios, other animation studios and production companies for the selected AniList anime."
+    },
+    {
       "folder": "manga-database-links",
       "name": "Manga Database Links",
       "mode": "independent-native-feature",
