@@ -14,3 +14,17 @@ test("MangaFire loads every page and translation with stable distinct chapter ID
 });
 
 test("MangaFire accepts the reviewed Latna CDN hosts and still refuses unrelated destinations",async()=>{let page='https://l1n.mfcdn2.xyz/0.jpg';const source=activate({host:{fetch:async()=>({status:200,body:JSON.stringify({data:{pages:[{url:page}]}})})}});for(const host of ['l1n.mfcdn2.xyz','q73.mfcdn1.xyz','l1n.mfcdn3.xyz']){page='https://'+host+'/page.jpg';assert.equal((await source.getPages('123'))[0].url,page);}page='https://unreviewed.example/page.jpg';await assert.rejects(()=>source.getPages('123'),/unapproved image host/);});
+
+test("MangaFire accepts the newly verified Latna Saga chapter hosts", async () => {
+  const hosts = ["o48.mfcdn3.xyz", "q73.mfcdn2.xyz", "pw6.mfcdn3.xyz", "pw6.mfcdn1.xyz", "o48.mfcdn2.xyz"];
+  const source = activate({
+    host: {
+      fetch: async () => ({
+        status: 200,
+        body: JSON.stringify({ data: { pages: hosts.map(host => ({ url: "https://" + host + "/page.jpg" })) } }),
+      }),
+    },
+  });
+  const pages = await source.getPages("1576558");
+  assert.deepEqual(pages.map(page => new URL(page.url).hostname), hosts);
+});

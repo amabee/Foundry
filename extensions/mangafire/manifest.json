@@ -1,7 +1,7 @@
 {
   "id": "vestra-mangafire",
   "name": "MangaFire",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "sdkVersion": "1.6.0",
   "main": "index.js",
   "role": "manga-source",
@@ -15,7 +15,12 @@
     "k99.mfcdn1.xyz",
     "l1n.mfcdn2.xyz",
     "q73.mfcdn1.xyz",
-    "l1n.mfcdn3.xyz"
+    "l1n.mfcdn3.xyz",
+    "o48.mfcdn3.xyz",
+    "q73.mfcdn2.xyz",
+    "pw6.mfcdn3.xyz",
+    "pw6.mfcdn1.xyz",
+    "o48.mfcdn2.xyz"
   ],
   "author": "Vestra contributors",
   "homepage": "https://mangafire.to",
