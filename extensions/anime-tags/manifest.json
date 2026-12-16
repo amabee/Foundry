@@ -1,0 +1,33 @@
+{
+  "id": "vestra-anime-tags",
+  "name": "Anime Tags",
+  "version": "1.0.0",
+  "sdkVersion": "1.10.0",
+  "main": "index.js",
+  "role": "plugin",
+  "kinds": [],
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "graphql.anilist.co"
+  ],
+  "author": "Vestra contributors",
+  "homepage": "https://anilist.co",
+  "description": "Browse genres and themes for the selected anime, with a separate spoiler panel.",
+  "plugin": {
+    "panels": [
+      {
+        "id": "tags",
+        "title": "Genres & tags",
+        "context": "anilist-anime"
+      },
+      {
+        "id": "spoilers",
+        "title": "Anime spoiler tags",
+        "context": "anilist-anime"
+      }
+    ]
+  },
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/anime-tags/icon.svg"
+}
