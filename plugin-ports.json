@@ -169,6 +169,14 @@
       "notes": "Displays AniList score and popularity ranks with the matching format and time period."
     },
     {
+      "folder": "anime-rankings",
+      "name": "Anime Rankings",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://docs.anilist.co/reference/object/mediarank",
+      "notes": "Shows anime rating and popularity ranks with their reported format and season, year, or all-time period."
+    },
+    {
       "folder": "anime-tags",
       "name": "Anime Tags",
       "mode": "independent-native-feature",
