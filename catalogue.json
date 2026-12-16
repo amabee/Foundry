@@ -435,6 +435,11 @@
     "lang": "en",
     "previouslyVerified": true
   },
+  "anime-source-material": {
+    "status": "available",
+    "previouslyVerified": true,
+    "lang": "en"
+  },
   "anime-airing": {
     "status": "available",
     "previouslyVerified": true,

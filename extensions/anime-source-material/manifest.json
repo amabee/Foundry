@@ -1,0 +1,28 @@
+{
+  "id": "vestra-anime-source-material",
+  "name": "Anime Source Material",
+  "version": "1.0.0",
+  "sdkVersion": "1.10.0",
+  "main": "index.js",
+  "role": "plugin",
+  "kinds": [],
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "graphql.anilist.co"
+  ],
+  "author": "Vestra contributors",
+  "homepage": "https://anilist.co",
+  "description": "Find the manga, novels, and other works that AniList credits as source material for the selected anime.",
+  "plugin": {
+    "panels": [
+      {
+        "id": "source-material",
+        "title": "Source material",
+        "context": "anilist-anime"
+      }
+    ]
+  },
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/anime-source-material/icon.svg"
+}
