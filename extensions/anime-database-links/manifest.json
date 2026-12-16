@@ -1,0 +1,28 @@
+{
+  "id": "vestra-anime-database-links",
+  "name": "Anime Database Links",
+  "version": "1.0.0",
+  "sdkVersion": "1.10.0",
+  "main": "index.js",
+  "role": "plugin",
+  "kinds": [],
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "graphql.anilist.co"
+  ],
+  "author": "Vestra contributors",
+  "homepage": "https://anilist.co",
+  "description": "Open the selected anime’s exact AniList and MyAnimeList entries from Anime Tools.",
+  "plugin": {
+    "panels": [
+      {
+        "id": "databases",
+        "title": "Database links",
+        "context": "anilist-anime"
+      }
+    ]
+  },
+  "icon": "https://raw.githubusercontent.com/amabee/Foundry/main/extensions/anime-database-links/icon.svg"
+}
