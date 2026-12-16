@@ -169,6 +169,14 @@
       "notes": "Displays AniList score and popularity ranks with the matching format and time period."
     },
     {
+      "folder": "anime-source-material",
+      "name": "Anime Source Material",
+      "mode": "independent-native-feature",
+      "status": "verified",
+      "reference": "https://docs.anilist.co/reference/enum/mediarelation",
+      "notes": "Uses exact AniList source relationships and labels original anime when AniList identifies them."
+    },
+    {
       "folder": "anime-airing",
       "name": "Anime Airing",
       "mode": "independent-native-feature",
